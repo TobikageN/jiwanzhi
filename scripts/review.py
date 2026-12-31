@@ -13,7 +13,6 @@ Run:  python scripts/review.py
 """
 from __future__ import annotations
 
-import html
 import json
 import os
 import re
@@ -24,7 +23,7 @@ from pathlib import Path
 import anthropic
 
 sys.path.insert(0, str(Path(__file__).parent))
-from discover import fetch, strip_tags  # noqa: E402
+from discover import page_info  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CANDIDATES = ROOT / "data" / "candidates.json"
@@ -75,18 +74,6 @@ SYSTEM = """你是「即玩誌」的遊戲編輯，為香港及台灣讀者介�
 - devices 例如「電腦（鍵盤）」「手機及電腦」；languages 寫遊戲本身支援的語言。
 
 篩選（skip = true 並在 skip_reason 說明）：不是遊戲（例如工具、模擬器、作業系統移植）、成人或色情內容、賭博、仇恨內容、頁面看來無法在瀏覽器直接玩、資料太少無法介紹。skip 為 true 時其他欄位可填空字串或空陣列。"""
-
-
-def page_info(url: str) -> tuple[str, str]:
-    """Return (readable page text, og:image url) for a game page."""
-    raw = fetch(url).decode("utf-8", "replace")
-    img = ""
-    m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', raw)
-    if m:
-        img = html.unescape(m.group(1))
-    raw = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw)
-    text = re.sub(r"\s+", " ", strip_tags(raw))
-    return text[:7000], img
 
 
 def write_review(client: anthropic.Anthropic, c: dict) -> dict | None:

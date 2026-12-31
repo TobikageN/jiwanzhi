@@ -1,42 +1,31 @@
 # 即玩誌 — 自動化網頁遊戲評測網站
 
-A site in Traditional Chinese (HK/TW) that reviews newly launched browser games. Once it is set up, it runs by itself every day.
+Live site: https://tobikagen.github.io/jiwanzhi/
+
+A site in Traditional Chinese (HK/TW) that reviews newly launched browser games. It updates itself every day. No API key is needed.
 
 ```
-每日 09:00 (HKT)
- ├─ discover.py  → finds new web games (itch.io New & Popular, itch.io Newest, Hacker News Show HN, Reddit, your manual list)
- ├─ review.py    → Claude reads each game's page and cover image, screens out non-games and adult content, and writes a zh-Hant review
- ├─ build.py     → builds a static site (home page, review pages, RSS, sitemap, installable app)
- └─ GitHub Pages → publishes it (free hosting)
+Every day at 09:00, on your computer (Claude desktop app scheduled task "即玩誌每日評測")
+ ├─ scripts/discover.py     → finds new web games (itch.io New & Popular, itch.io Newest, Hacker News Show HN, Reddit, data/manual.txt)
+ ├─ scripts/next_games.py   → lists the best-ranked games not yet reviewed, with each game's page text
+ ├─ Claude writes reviews   → follows REVIEW_GUIDE.md, and skips non-games and adult content
+ ├─ scripts/save_review.py  → checks each review and saves it to content/reviews/
+ └─ git push → GitHub Actions builds the site and publishes it to GitHub Pages
 ```
 
-## One-time setup (about 15 minutes)
+Uses your Claude subscription. The Claude app must be open and the computer awake and online at 09:00. If the app was closed, the task runs the next time you open it.
 
-1. **Create a GitHub repo**, e.g. `jiwanzhi`, and upload everything in this folder.
-2. **Add your Claude API key**: repo → Settings → Secrets and variables → Actions → *New repository secret*, name it `ANTHROPIC_API_KEY`. Get a key at console.anthropic.com.
-3. **Turn on Pages**: Settings → Pages → Source: **GitHub Actions**.
-4. **Run it once**: Actions tab → `daily` → *Run workflow*. Your site appears at `https://<your-username>.github.io/jiwanzhi/`.
+## Things you *can* do (none required)
 
-That's it. From then on it posts 3 new reviews every morning.
-
-## Optional settings (Settings → Secrets and variables → Actions → *Variables*)
-
-| Variable | Default | Meaning |
-|---|---|---|
-| `REVIEWS_PER_RUN` | `3` | New reviews per day |
-| `AUTO_PUBLISH` | `1` | `1` = publish right away. `0` = save as draft: you open the file in `content/reviews/`, change `"status": "draft"` to `"published"`, and commit |
-
-## Daily things you *can* do (none required)
-
-- **Ask for a specific game**: add its URL to `data/manual.txt`. It gets reviewed first on the next run.
-- **Remove a review**: delete its file in `content/reviews/`.
-- **Fix wording**: edit the JSON file directly on GitHub. The site rebuilds automatically.
+- **Ask for a specific game**: add its URL to `data/manual.txt`. It gets reviewed first.
+- **Remove a review**: delete its file in `content/reviews/` on GitHub. The site rebuilds by itself.
+- **Fix wording**: edit the review's JSON file on GitHub.
+- **Change the daily count or time**: open the scheduled task in the Claude app (Scheduled section) and edit it.
 - See what was skipped and why in `data/skipped.json`.
 
 ## Notes
 
-- The 3 reviews marked 「示範」 are examples written from the real game pages. They hide themselves once 3 real reviews exist.
-- Cost: each review is one Claude Opus 5.5 call (`claude-opus-5-5`), about US$0.05. At 3 a day that is roughly US$4–8 a month. GitHub Pages hosting is free.
-- Claude writes from the game's page and cover image. It does not play the game, and every review page says so.
-- Custom domain: Settings → Pages → Custom domain. Then set `SITE_URL` in the workflow to your domain and `BASE_PATH` to `/`.
-- Run locally: `pip install -r requirements.txt`, then `python scripts/discover.py`, `python scripts/review.py`, `python scripts/build.py`, and open `dist/`.
+- The 3 reviews marked 「示範」 are examples. They hide themselves once 3 real reviews exist.
+- Reviews are written from each game's page and cover image. Claude does not play the games, and every review page says so.
+- Optional fully cloud-based mode: `scripts/review.py` writes reviews through the Claude API instead. It needs an `ANTHROPIC_API_KEY` and is not used by default.
+- Build locally: `python scripts/build.py`, then open `dist/`.

@@ -69,6 +69,18 @@ def strip_tags(s: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", " ", s or "")).strip()
 
 
+def page_info(url: str) -> tuple[str, str]:
+    """Return (readable page text, og:image url) for a game page."""
+    raw = fetch(url).decode("utf-8", "replace")
+    img = ""
+    m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', raw)
+    if m:
+        img = html.unescape(m.group(1))
+    raw = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw)
+    text = re.sub(r"\s+", " ", strip_tags(raw))
+    return text[:7000], img
+
+
 # ---------- sources ----------
 
 def itch(feed: str, source: str, max_age: int, base: int) -> list[dict]:

@@ -1,8 +1,8 @@
 """Build the static site from content/reviews/*.json into dist/.
 
 Env:
-  SITE_URL   full address of the site, e.g. https://you.github.io/jiwanzhi  (for RSS/sitemap)
-  BASE_PATH  path the site is served under, e.g. /jiwanzhi/  (default "/")
+  SITE_URL   full address of the site, e.g. https://webplayland.pages.dev  (for RSS/sitemap)
+  BASE_PATH  path the site is served under, e.g. /  (default "/")
 Run:  python scripts/build.py
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ from discover import host_label, unsafe_reason  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-SITE = "即玩誌"
+SITE = "網頁遊"
 TAGLINE = "每日精選最新網頁遊戲・打開瀏覽器就玩"
 SITE_URL = os.environ.get("SITE_URL", "https://example.github.io").rstrip("/")
 BASE = "/" + os.environ.get("BASE_PATH", "/").strip("/") + "/"
@@ -85,7 +85,7 @@ def page(title: str, body: str, desc: str = TAGLINE, image: str = "", path: str 
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="{BASE}"><span class="mark">即</span><span>{SITE}<br><small>PLAY NOW</small></span></a>
+  <a class="logo" href="{BASE}"><span class="mark">遊</span><span>{SITE}<br><small>WEBPLAYLAND</small></span></a>
   <nav><a href="{BASE}">最新遊戲</a><a href="{BASE}about/">關於</a><a href="{BASE}feed.xml">RSS</a></nav>
 </div></header>
 <main class="wrap">

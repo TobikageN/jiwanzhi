@@ -1,11 +1,11 @@
-# 即玩誌 — 自動化網頁遊戲簡介網站
+# 網頁遊 WebPlayLand — 自動化網頁遊戲簡介網站
 
 Live site: https://tobikagen.github.io/jiwanzhi/
 
 A site in Traditional Chinese (HK/TW) that introduces newly launched browser games (descriptions only, no scores or opinions). It updates itself every day. No API key is needed.
 
 ```
-Every day at 09:00, on your computer (Claude desktop app scheduled task "即玩誌每日遊戲簡介")
+Every day at 09:00, on your computer (Claude desktop app scheduled task "網頁遊每日遊戲簡介")
  ├─ scripts/discover.py     → finds new web games (itch.io New & Popular, itch.io Newest, Hacker News Show HN, Reddit, data/manual.txt)
  ├─ scripts/next_games.py   → lists the best-ranked games without an entry yet, with each game's page text
  ├─ Claude writes intros    → follows REVIEW_GUIDE.md (describe, never judge), skips non-games and adult content

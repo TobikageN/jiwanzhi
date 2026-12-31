@@ -1,4 +1,4 @@
-"""Check a review draft and save it, or record a skipped game.
+"""Check a game introduction draft and save it, or record a skipped game.
 
   python scripts/save_review.py draft.json
       draft.json holds the review fields described in REVIEW_GUIDE.md plus
@@ -19,9 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GENRES = ["動作", "解謎", "策略", "模擬", "角色扮演", "冒險", "休閒", "射擊", "競速", "音樂", "恐怖", "多人", "其他"]
-VERDICTS = ["強烈推介", "值得一試", "普通", "略過"]
-TEXT = ["title_zh", "one_liner", "how_to_play", "best_for", "devices", "play_time", "languages"]
-LISTS = ["body", "pros", "cons", "tags"]
+OPINION = re.compile(r"值得|推介|推薦|必玩|好玩|出色|精彩|可惜|略嫌|優點|缺點|適合")
+TEXT = ["title_zh", "one_liner", "how_to_play", "devices", "play_time", "languages"]
+LISTS = ["body", "tags"]
 
 
 def candidates() -> dict:
@@ -51,12 +51,12 @@ def save(path: str) -> None:
             errors.append(f"{k}: needs a non-empty list")
     if d.get("genre") not in GENRES:
         errors.append(f"genre: must be one of {GENRES}")
-    if d.get("verdict") not in VERDICTS:
-        errors.append(f"verdict: must be one of {VERDICTS}")
-    try:
-        score = round(max(1.0, min(10.0, float(d.get("score")))), 1)
-    except (TypeError, ValueError):
-        errors.append("score: needs a number 1-10")
+    for k in ("score", "verdict", "pros", "cons", "best_for"):
+        if k in d:
+            errors.append(f"{k}: remove it; entries are introductions without opinions or scores")
+    m = OPINION.search(" ".join([d.get("one_liner", "")] + list(d.get("body") or [])))
+    if m:
+        errors.append(f"one_liner/body: opinion word '{m.group()}'; describe the game, do not judge it")
     if re.search(r"[视频质软网络这们说为时会对发现题门关开长东车马鸟游戏戏]", json.dumps(d, ensure_ascii=False)):
         errors.append("text contains Simplified Chinese characters; use Traditional Chinese")
     today = datetime.now().strftime("%Y-%m-%d")
@@ -75,8 +75,7 @@ def save(path: str) -> None:
         "candidate_id": c["id"], "status": "published", "date": date, "slug": slug,
         "title_original": c["title"], "url": c["url"], "image": d.get("image") or c.get("image", ""),
         "source": c["source"], "discussion": c.get("discussion", ""), "price": d.get("price") or c.get("price", ""),
-        **{k: d[k] for k in TEXT + LISTS + ["genre", "verdict"]},
-        "score": score,
+        **{k: d[k] for k in TEXT + LISTS + ["genre"]},
     }
     out = ROOT / "content" / "reviews" / f"{date}-{slug}.json"
     out.write_text(json.dumps(review, ensure_ascii=False, indent=1), encoding="utf-8")

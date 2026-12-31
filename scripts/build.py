@@ -31,7 +31,7 @@ def load() -> list[dict]:
             items.append(r)
     if sum(r["status"] == "published" for r in items) >= 3:  # real reviews take over from the demos
         items = [r for r in items if r["status"] == "published"]
-    items.sort(key=lambda r: (r["date"], r["score"]), reverse=True)
+    items.sort(key=lambda r: (r["date"], r["slug"]), reverse=True)
     return items
 
 
@@ -40,10 +40,6 @@ def cover(r: dict) -> str:
     if r.get("image"):
         return f"background-image:url('{e(r['image'])}')"
     return "background-image:linear-gradient(135deg,#ff5d73,#6ad7ff)"
-
-
-def vclass(v: str) -> str:
-    return {"強烈推介": "", "值得一試": "v2"}.get(v, "v3")
 
 
 def page(title: str, body: str, desc: str = TAGLINE, image: str = "", path: str = "") -> str:
@@ -73,7 +69,7 @@ def page(title: str, body: str, desc: str = TAGLINE, image: str = "", path: str 
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="{BASE}"><span class="mark">即</span><span>{SITE}<br><small>PLAY NOW</small></span></a>
-  <nav><a href="{BASE}">最新評測</a><a href="{BASE}about/">關於</a><a href="{BASE}feed.xml">RSS</a></nav>
+  <nav><a href="{BASE}">最新遊戲</a><a href="{BASE}about/">關於</a><a href="{BASE}feed.xml">RSS</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -94,33 +90,32 @@ def demo_badge(r: dict) -> str:
 def card(r: dict) -> str:
     text = " ".join([r["title_zh"], r["title_original"], r["one_liner"], " ".join(r.get("tags", []))]).lower()
     return f"""<a class="card" href="{BASE}r/{r['slug']}/" data-genre="{e(r['genre'])}" data-text="{e(text)}">
-  <div class="cover" style="{cover(r)}"><span class="score">{r['score']:.1f}</span></div>
+  <div class="cover" style="{cover(r)}"></div>
   <div class="body">
     <h3>{e(r['title_zh'])}</h3>
     <p>{e(r['one_liner'])}</p>
-    <div class="meta"><span class="tag">{e(r['genre'])}</span><span class="verdict {vclass(r['verdict'])}">{e(r['verdict'])}</span>{demo_badge(r)}<span style="margin-left:auto">{r['date'][5:].replace('-', '/')}</span></div>
+    <div class="meta"><span class="tag">{e(r['genre'])}</span>{demo_badge(r)}<span style="margin-left:auto">{r['date'][5:].replace('-', '/')}</span></div>
   </div>
 </a>"""
 
 
 def index(items: list[dict]) -> str:
     if not items:
-        return page(SITE, '<p class="empty">第一批評測準備中，請稍後再來。</p>')
+        return page(SITE, '<p class="empty">第一批遊戲簡介準備中，請稍後再來。</p>')
     f = items[0]
     genres = ["全部"] + sorted({r["genre"] for r in items})
     chips = "".join(f'<button class="chip{" on" if g == "全部" else ""}" data-genre="{e(g)}">{e(g)}</button>' for g in genres)
     body = f"""<section class="hero">
   <h1>今日<em>即開即玩</em>的新遊戲</h1>
-  <p>我們每天從 itch.io、Hacker News 等地方搜羅最新上架的網頁遊戲，挑出值得玩的寫成評測。不用下載、不用安裝，手機電腦都能玩。</p>
+  <p>我們每天從 itch.io、Hacker News 等地方搜羅最新上架的網頁遊戲，逐一寫成簡介。不用下載、不用安裝，手機電腦都能玩。</p>
 </section>
 <a class="feature" href="{BASE}r/{f['slug']}/">
   <div class="cover" style="{cover(f)}"></div>
   <div class="body">
-    <span class="verdict {vclass(f['verdict'])}">今日焦點・{e(f['verdict'])}</span> {demo_badge(f)}
+    <span class="verdict">最新上架</span> {demo_badge(f)}
     <h2>{e(f['title_zh'])}</h2>
-    <p class="oneliner" style="margin:0 0 10px">{e(f['one_liner'])}</p>
-    <div class="scorebox"><div class="ring" style="--p:{f['score']*10:.0f}"><span>{f['score']:.1f}</span></div>
-    <div><span class="tag">{e(f['genre'])}</span><br><small style="color:var(--muted)">{e(f['devices'])}・{e(f['play_time'])}</small></div></div>
+    <p class="oneliner" style="margin:0 0 12px">{e(f['one_liner'])}</p>
+    <span class="tag">{e(f['genre'])}</span> <small style="color:var(--muted)">{e(f['devices'])}・{e(f['play_time'])}</small>
   </div>
 </a>
 <div class="tools">{chips}<input id="q" class="search" type="search" placeholder="搜尋遊戲…" aria-label="搜尋遊戲"></div>
@@ -131,8 +126,6 @@ def index(items: list[dict]) -> str:
 
 def review_page(r: dict, items: list[dict]) -> str:
     paras = "".join(f"<p>{e(p)}</p>" for p in r["body"])
-    pros = "".join(f"<li>{e(x)}</li>" for x in r["pros"])
-    cons = "".join(f"<li>{e(x)}</li>" for x in r["cons"])
     tags = " ".join(f'<span class="tag">{e(t)}</span>' for t in r.get("tags", []))
     related = [x for x in items if x["slug"] != r["slug"] and x["genre"] == r["genre"]][:3] \
         or [x for x in items if x["slug"] != r["slug"]][:3]
@@ -140,12 +133,10 @@ def review_page(r: dict, items: list[dict]) -> str:
     body = f"""<section class="review-head">
   <div class="cover" style="{cover(r)}"></div>
   <div>
-    <span class="verdict {vclass(r['verdict'])}">{e(r['verdict'])}</span> <span class="tag">{e(r['genre'])}</span> {demo_badge(r)}
+    <span class="tag">{e(r['genre'])}</span> {demo_badge(r)}
     <h1>{e(r['title_zh'])}</h1>
     <div class="orig">{e(r['title_original'])}</div>
     <p class="oneliner">{e(r['one_liner'])}</p>
-    <div class="scorebox"><div class="ring" style="--p:{r['score']*10:.0f}"><span>{r['score']:.1f}</span></div>
-      <div><b>推介指數</b><br><small style="color:var(--muted)">滿分 10 分</small></div></div>
     <a class="btn" href="{e(r['url'])}" rel="noopener" target="_blank">▶ 立即試玩</a>
   </div>
 </section>
@@ -156,30 +147,26 @@ def review_page(r: dict, items: list[dict]) -> str:
     <div class="fact"><b>遊玩時間</b>{e(r['play_time'])}</div>
     <div class="fact"><b>語言</b>{e(r['languages'])}</div>
   </div>
-  <h2>評測</h2>
+  <h2>遊戲簡介</h2>
   {paras}
   <h2>怎樣玩</h2>
   <p>{e(r['how_to_play'])}</p>
-  <h2>優點與缺點</h2>
-  <div class="pc"><div class="pros"><h3>＋ 優點</h3><ul>{pros}</ul></div><div class="cons"><h3>－ 缺點</h3><ul>{cons}</ul></div></div>
-  <h2>適合誰玩</h2>
-  <p>{e(r['best_for'])}</p>
   <p>{tags}</p>
   <p class="note">發佈於 {r['date']}・發現自 {e(r['source'])}{disc}<br>
-  本文由 AI 根據遊戲官方頁面資料整理撰寫，並經本站篩選；實際玩法以遊戲本身為準。遊戲由第三方開發者提供，連結會開啟外部網站。</p>
+  本文根據遊戲官方頁面資料整理，實際內容以遊戲本身為準。遊戲由第三方開發者提供，連結會開啟外部網站。</p>
 </div>
-<section class="related"><h2>你可能也喜歡</h2><div class="grid">{''.join(card(x) for x in related)}</div></section>"""
+<section class="related"><h2>更多遊戲</h2><div class="grid">{''.join(card(x) for x in related)}</div></section>"""
     return page(r["title_zh"], body, desc=r["one_liner"], image=r["image"], path=f"r/{r['slug']}/")
 
 
 def about() -> str:
     body = f"""<div class="article" style="padding-top:30px">
 <h1 style="font:900 34px var(--serif)">關於{SITE}</h1>
-<p>{SITE}專門介紹「打開瀏覽器就能玩」的網頁遊戲（HTML5／Web 遊戲）。每天我們會自動搜羅 itch.io、Hacker News 等平台上剛推出或人氣急升的新遊戲，篩走非遊戲、成人內容和無法直接在瀏覽器玩的作品，再為值得一玩的寫成繁體中文評測。</p>
-<h2>推介指數怎樣計？</h2>
-<p>推介指數（1–10 分）綜合遊戲頁面所呈現的完成度、創意和吸引力。<b>強烈推介</b>是我們最想你立即試的；<b>值得一試</b>有亮點但未必人人喜歡；<b>普通</b>則適合特別喜歡該類型的玩家。</p>
-<h2>AI 協作說明</h2>
-<p>評測由 AI 根據遊戲官方頁面的文字和圖片撰寫，所以會清楚標明不確定的地方。遊戲版權屬各開發者所有，本站只作介紹及連結，不轉載遊戲檔案。</p>
+<p>{SITE}專門介紹「打開瀏覽器就能玩」的網頁遊戲（HTML5／Web 遊戲）。每天我們會自動搜羅 itch.io、Hacker News 等平台上剛推出或人氣急升的新遊戲，篩走非遊戲、成人內容和無法直接在瀏覽器玩的作品，再以繁體中文介紹遊戲的內容和玩法。</p>
+<h2>簡介怎樣寫？</h2>
+<p>每篇簡介只根據遊戲官方頁面的文字和圖片，客觀介紹遊戲是甚麼、怎樣玩、支援甚麼裝置和語言，不作評分或評論。好不好玩，就留給你親自試試。</p>
+<h2>版權說明</h2>
+<p>遊戲版權屬各開發者所有，本站只作介紹及連結，不轉載遊戲檔案。</p>
 <h2>開發者想被介紹？</h2>
 <p>只要你的遊戲可以在瀏覽器直接玩，並在 itch.io 上架，就有機會被我們發現。</p>
 </div>"""
@@ -189,7 +176,7 @@ def about() -> str:
 def feed(items: list[dict]) -> str:
     def rfc(d: str) -> str:
         return datetime.strptime(d, "%Y-%m-%d").replace(tzinfo=timezone.utc).strftime("%a, %d %b %Y 00:00:00 +0000")
-    entries = "".join(f"""<item><title>{e(r['title_zh'])}（{r['score']:.1f} 分）</title><link>{SITE_URL}/r/{r['slug']}/</link>
+    entries = "".join(f"""<item><title>{e(r['title_zh'])}</title><link>{SITE_URL}/r/{r['slug']}/</link>
 <guid>{SITE_URL}/r/{r['slug']}/</guid><pubDate>{rfc(r['date'])}</pubDate><description>{e(r['one_liner'])}</description></item>""" for r in items[:30])
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>{SITE}</title><link>{SITE_URL}/</link><description>{TAGLINE}</description><language>zh-Hant</language>{entries}</channel></rss>"""
@@ -203,7 +190,7 @@ def sitemap(items: list[dict]) -> str:
 
 def manifest() -> str:
     return json.dumps({
-        "name": f"{SITE}｜最新網頁遊戲評測", "short_name": SITE, "lang": "zh-Hant",
+        "name": f"{SITE}｜最新網頁遊戲介紹", "short_name": SITE, "lang": "zh-Hant",
         "start_url": BASE, "scope": BASE, "display": "standalone",
         "background_color": "#0e1020", "theme_color": "#0e1020",
         "icons": [{"src": f"{BASE}icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}],

@@ -1,4 +1,4 @@
-"""Write Traditional Chinese (HK/TW) reviews for the top new games with Claude.
+"""Write Traditional Chinese (HK/TW) game introductions for the top new games with Claude.
 
 Takes the best-ranked games from data/candidates.json that have no review yet,
 reads each game's page (text + cover image), and asks Claude for a review.
@@ -35,12 +35,13 @@ AUTO_PUBLISH = os.environ.get("AUTO_PUBLISH", "1") == "1"
 
 GENRES = ["動作", "解謎", "策略", "模擬", "角色扮演", "冒險", "休閒", "射擊", "競速", "音樂", "恐怖", "多人", "其他"]
 
+SYSTEM = (ROOT / "REVIEW_GUIDE.md").read_text(encoding="utf-8")
+
 SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["skip", "skip_reason", "title_zh", "slug", "genre", "tags", "score", "verdict",
-                 "one_liner", "body", "how_to_play", "pros", "cons", "best_for",
-                 "devices", "play_time", "languages"],
+    "required": ["skip", "skip_reason", "title_zh", "slug", "genre", "tags", "one_liner", "body",
+                 "how_to_play", "devices", "play_time", "languages"],
     "properties": {
         "skip": {"type": "boolean"},
         "skip_reason": {"type": "string"},
@@ -48,32 +49,14 @@ SCHEMA = {
         "slug": {"type": "string"},
         "genre": {"type": "string", "enum": GENRES},
         "tags": {"type": "array", "items": {"type": "string"}},
-        "score": {"type": "number"},
-        "verdict": {"type": "string", "enum": ["強烈推介", "值得一試", "普通", "略過"]},
         "one_liner": {"type": "string"},
         "body": {"type": "array", "items": {"type": "string"}},
         "how_to_play": {"type": "string"},
-        "pros": {"type": "array", "items": {"type": "string"}},
-        "cons": {"type": "array", "items": {"type": "string"}},
-        "best_for": {"type": "string"},
         "devices": {"type": "string"},
         "play_time": {"type": "string"},
         "languages": {"type": "string"},
     },
 }
-
-SYSTEM = """你是「即玩誌」的遊戲編輯，為香港及台灣讀者介紹最新的網頁遊戲（瀏覽器即開即玩的 HTML5 / Web 遊戲）。
-
-寫作要求：
-- 全部使用繁體中文。用字要港台讀者都看得懂，避免簡體中文用語（例如用「影片」不用「視頻」、「品質」不用「質量」、「滑鼠」或「鼠標」皆可）。語氣輕鬆、像朋友推介，但具體，不要空泛形容詞。
-- 你沒有親自玩過，只看了遊戲頁面的文字和封面圖。只寫頁面資料能支持的內容；不確定的事（例如難度、長度）用「看來」「據開發者介紹」等字眼，不要編造玩法細節。
-- body 是 3 至 5 段正文，每段 60 至 140 字：先講遊戲是什麼、玩法核心，再講亮點與賣點，最後誰會喜歡。
-- one_liner 是 30 字內的一句話推介。title_zh 是中文譯名（原名已是中文就照用；不適合翻譯就用原名）。
-- slug 是英文小寫加連字號的網址名，例如 "fall-line-downhill"。
-- score 是 1.0 至 10.0 的「推介指數」，反映頁面呈現的完成度、創意和吸引力；大部分遊戲應在 5.5 至 8.5 之間，不要全部給高分。
-- devices 例如「電腦（鍵盤）」「手機及電腦」；languages 寫遊戲本身支援的語言。
-
-篩選（skip = true 並在 skip_reason 說明）：不是遊戲（例如工具、模擬器、作業系統移植）、成人或色情內容、賭博、仇恨內容、頁面看來無法在瀏覽器直接玩、資料太少無法介紹。skip 為 true 時其他欄位可填空字串或空陣列。"""
 
 
 def write_review(client: anthropic.Anthropic, c: dict) -> dict | None:
@@ -90,7 +73,7 @@ def write_review(client: anthropic.Anthropic, c: dict) -> dict | None:
         f"遊戲名稱：{c['title']}\n網址：{c['url']}\n發現來源：{c['source']}\n"
         f"價格：{c.get('price', '')}\n分類提示：{', '.join(c.get('hints', []))}\n"
         f"簡介：{c.get('summary', '')}\n\n遊戲頁面內容：\n{text}\n\n"
-        "請按格式寫評測（或判斷應否略過）。")})
+        "請按格式寫遊戲簡介（或判斷應否略過）。")})
 
     resp = client.beta.messages.create(
         model=MODEL,
@@ -148,11 +131,10 @@ def main() -> None:
             "discussion": c.get("discussion", ""),
             "price": c.get("price", ""),
             **{k: v for k, v in r.items() if k not in ("skip", "skip_reason", "slug")},
-            "score": round(max(1.0, min(10.0, float(r["score"]))), 1),
         }
         (REVIEWS / f"{date}-{slug}.json").write_text(json.dumps(review, ensure_ascii=False, indent=1), encoding="utf-8")
         written += 1
-        print(f"  saved ({review['status']}): {review['title_zh']} {review['score']}")
+        print(f"  saved ({review['status']}): {review['title_zh']}")
     SKIPPED.write_text(json.dumps(skipped, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{written} review(s) written.")
 

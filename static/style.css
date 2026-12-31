@@ -107,3 +107,15 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
 .pager button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
 .pager button:disabled { opacity: .35; cursor: default; }
 .pager .gap { align-self: center; color: var(--muted); padding: 0 2px; }
+.admin h1 { margin: 10px 0 6px; }
+.admin .steps { line-height: 1.9; padding-left: 22px; }
+.admin .muted { color: var(--muted); font-size: 14px; }
+.btn.small { padding: 4px 12px; font-size: 14px; }
+.admin-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.admin-list li { display: flex; align-items: center; gap: 12px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.admin-list .thumb { width: 72px; height: 44px; border-radius: 8px; background-size: cover; background-position: center; flex: none; }
+.admin-list .info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.admin-list .info a { color: var(--text); font-weight: 600; }
+.admin-list small { color: var(--muted); }
+.admin-list code { font-size: 13px; color: #ffd166; }
+.admin-list .copy { flex: none; border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 8px; padding: 6px 10px; cursor: pointer; font: 13px var(--sans); }

@@ -1,0 +1,71 @@
+# 管理遊戲：take a game off the site (下架), put it back (重新上架), or list taken-down games.
+# Start it from GitHub: Actions > 管理遊戲 > Run workflow. Only people with write access
+# to this repository can start it. The site is rebuilt and published straight after.
+name: 管理遊戲
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "要做甚麼"
+        type: choice
+        options: [下架, 重新上架, 列出已下架]
+        default: 下架
+      game:
+        description: "遊戲代號（網址 /r/ 後面的部分，例如 deadfly）、名稱或連結"
+        type: string
+        required: false
+      reason:
+        description: "下架原因（選填，只記錄在檔案內）"
+        type: string
+        required: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: admin
+  cancel-in-progress: false
+
+jobs:
+  change:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply
+        env:
+          ACTION: ${{ inputs.action }}
+          GAME: ${{ inputs.game }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          case "$ACTION" in
+            下架) python scripts/admin.py hide "$GAME" "$REASON" ;;
+            重新上架) python scripts/admin.py restore "$GAME" ;;
+            *) python scripts/admin.py list ;;
+          esac
+      - id: commit
+        name: Save the change
+        env:
+          ACTION: ${{ inputs.action }}
+          GAME: ${{ inputs.game }}
+        run: |
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content
+          git commit -m "Admin: $ACTION $GAME"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: change
+    if: needs.change.outputs.changed == 'true'
+    uses: ./.github/workflows/daily.yml

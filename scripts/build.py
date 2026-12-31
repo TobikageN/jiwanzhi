@@ -66,6 +66,7 @@ def page(title: str, body: str, desc: str = TAGLINE, image: str = "", path: str 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+{'<meta name="robots" content="noindex,nofollow">' if path.startswith("admin") else ""}
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}">
@@ -190,6 +191,50 @@ def review_page(r: dict, items: list[dict]) -> str:
     return page(r["title_zh"], body, desc=r["one_liner"], image=r["image"], path=f"r/{r['slug']}/")
 
 
+REPO = os.environ.get("GITHUB_REPOSITORY", "TobikageN/jiwanzhi")
+
+
+def admin(items: list[dict]) -> str:
+    """Unlisted page for the site owner: every game with its code and a way to take it down."""
+    action = f"https://github.com/{REPO}/actions/workflows/admin.yml"
+    rows = "".join(f"""<li data-text="{e((r['slug'] + ' ' + r['title_zh'] + ' ' + r['title_original']).lower())}">
+  <div class="thumb" style="{cover(r)}"></div>
+  <div class="info"><a href="{BASE}r/{r['slug']}/" target="_blank">{e(r['title_zh'])}</a>
+    <small>{r['date']}・{e(host_label(r['url']))}{'・個人網站' if r.get('personal') else ''}</small>
+    <code>{e(r['slug'])}</code></div>
+  <button type="button" class="copy" data-slug="{e(r['slug'])}">複製代號</button>
+</li>""" for r in items)
+    body = f"""<section class="admin">
+<h1>管理遊戲</h1>
+<p>這一頁不會出現在網站選單和搜尋器上。下架或重新上架要在 GitHub 進行，只有這個網站的 GitHub 帳戶（及你授權的人）才可以操作。</p>
+<ol class="steps">
+  <li>在下面找到遊戲，按「複製代號」。</li>
+  <li>按 <a class="btn small" href="{action}" target="_blank" rel="noopener">開啟 GitHub 管理</a>，登入 GitHub。</li>
+  <li>按右邊的「Run workflow」，「要做甚麼」揀「下架」，把代號貼在「遊戲代號」，再按綠色的「Run workflow」。</li>
+  <li>大約 1 至 2 分鐘後，遊戲會從網站消失。要放回，同樣步驟揀「重新上架」；揀「列出已下架」可以查看所有已下架的遊戲。</li>
+</ol>
+<input id="aq" class="search" type="search" placeholder="搜尋遊戲名稱或代號…" aria-label="搜尋遊戲" style="max-width:none;margin:8px 0 14px">
+<p class="muted">目前上架：{len(items)} 個</p>
+<ul class="admin-list" id="alist">{rows}</ul>
+</section>
+<script>
+document.getElementById("aq").addEventListener("input", function () {{
+  var q = this.value.trim().toLowerCase();
+  document.querySelectorAll("#alist li").forEach(function (li) {{
+    li.style.display = !q || li.dataset.text.indexOf(q) !== -1 ? "" : "none";
+  }});
+}});
+document.querySelectorAll(".copy").forEach(function (b) {{
+  b.addEventListener("click", function () {{
+    var done = function () {{ b.textContent = "已複製 ✓"; setTimeout(function () {{ b.textContent = "複製代號"; }}, 1500); }};
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.slug).then(done, function () {{ prompt("代號：", b.dataset.slug); }});
+    else prompt("代號：", b.dataset.slug);
+  }});
+}});
+</script>"""
+    return page("管理遊戲", body, path="admin/")
+
+
 def about() -> str:
     body = f"""<div class="article" style="padding-top:30px">
 <h1 style="font:900 34px var(--serif)">關於{SITE}</h1>
@@ -256,11 +301,12 @@ def main() -> None:
     shutil.copytree(ROOT / "static", DIST)
     write("index.html", index(items))
     write("about/index.html", about())
+    write("admin/index.html", admin(items))
     for r in items:
         write(f"r/{r['slug']}/index.html", review_page(r, items))
     write("feed.xml", feed(items))
     write("sitemap.xml", sitemap(items))
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nDisallow: {BASE}admin/\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
     write("manifest.webmanifest", manifest())
     write("sw.js", service_worker())
     write(".nojekyll", "")

@@ -302,6 +302,11 @@ def main() -> None:
     write("index.html", index(items))
     write("about/index.html", about())
     write("admin/index.html", admin(items))
+    # Cloudflare Pages serves this for unknown links, including games taken down.
+    write("404.html", page("找不到這一頁", f"""<div class="article" style="padding-top:30px">
+<h1 style="font:900 34px var(--serif)">找不到這一頁</h1>
+<p>這個連結不存在，或者遊戲已經下架。</p>
+<p><a class="btn" href="{BASE}">返回首頁</a></p></div>"""))
     for r in items:
         write(f"r/{r['slug']}/index.html", review_page(r, items))
     write("feed.xml", feed(items))

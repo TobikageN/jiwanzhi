@@ -1,7 +1,7 @@
 """Build the static site from content/reviews/*.json into dist/.
 
 Env:
-  SITE_URL   full address of the site, default https://webplayland.tobikage24.workers.dev (Cloudflare)
+  SITE_URL   full address of the site, default https://webplayland.pages.dev (Cloudflare)
   BASE_PATH  path the site is served under, e.g. /  (default "/")
 Run:  python scripts/build.py
 """
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 SITE = "網頁遊"
 TAGLINE = "每日精選最新網頁遊戲・打開瀏覽器就玩"
-SITE_URL = os.environ.get("SITE_URL", "https://webplayland.tobikage24.workers.dev").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://webplayland.pages.dev").rstrip("/")
 BASE = "/" + os.environ.get("BASE_PATH", "/").strip("/") + "/"
 BASE = BASE.replace("//", "/")
 

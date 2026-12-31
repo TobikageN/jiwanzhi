@@ -1,6 +1,6 @@
 # 網頁遊 WebPlayLand — 自動化網頁遊戲簡介網站
 
-Live site: https://tobikagen.github.io/jiwanzhi/
+Live site: https://webplayland.tobikage24.workers.dev/ (Cloudflare; the GitHub Pages copy at https://tobikagen.github.io/jiwanzhi/ is also still built)
 
 A site in Traditional Chinese (HK/TW) that introduces newly launched browser games (descriptions only, no scores or opinions). It updates itself every day. No API key is needed.
 

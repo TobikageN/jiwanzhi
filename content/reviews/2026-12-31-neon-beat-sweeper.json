@@ -1,0 +1,30 @@
+{
+ "candidate_id": "fedadf769657",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "neon-beat-sweeper",
+ "title_original": "NEON BEAT SWEEPER",
+ "url": "https://hyverlios.itch.io/neon-beat-sweeper",
+ "image": "https://img.itch.zone/aW1nLzM1NDc2MzgzLnBuZw==/315x250%23c/J1BT48.png",
+ "source": "itch.io 最新",
+ "discussion": "",
+ "price": "免費",
+ "title_zh": "霓虹節拍掃雷",
+ "one_liner": "結合電子音樂與視覺效果、不需要猜測的掃雷遊戲。",
+ "how_to_play": "點擊格子打開，右鍵（或互換後的左鍵）插旗標示地雷，按數字推理其餘位置。可以重新設定鍵盤快捷鍵。",
+ "devices": "電腦（滑鼠）",
+ "play_time": "每局約 3 至 15 分鐘",
+ "languages": "英文、中文",
+ "body": [
+  "《NEON BEAT SWEEPER》是一款結合節奏與視覺效果的掃雷遊戲。據開發者介紹，每一局都可以純粹靠邏輯推理完成，不需要盲猜；第一下點擊會打開一個有推理線索的區域。",
+  "遊戲有三個不同的視覺與音樂世界，盤面分別為 9×9、12×12 和 15×15，配合程序生成的五軌電子音樂。停下思考時音樂會放緩；觸發「FEVER」時畫面會轉為高對比雙色效果。完成盤面後，可以把解題路線製成黑膠唱片封面圖案下載。",
+  "滑鼠左右鍵可以互換，9 個鍵盤快捷鍵亦可以重新設定。介面支援英文和中文，整個遊戲檔案約 120 KB。"
+ ],
+ "tags": [
+  "掃雷",
+  "節奏",
+  "電子音樂",
+  "邏輯"
+ ],
+ "genre": "解謎"
+}

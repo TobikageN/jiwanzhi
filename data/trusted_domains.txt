@@ -1,0 +1,7 @@
+# 只會收錄以下網站（及其子網域）的遊戲，一行一個。
+# Only games hosted on these sites (or their subdomains) are listed. One per line.
+itch.io
+newgrounds.com
+poki.com
+crazygames.com
+js13kgames.com

@@ -17,6 +17,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from discover import unsafe_reason  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 GENRES = ["動作", "解謎", "策略", "模擬", "角色扮演", "冒險", "休閒", "射擊", "競速", "音樂", "恐怖", "多人", "其他"]
 OPINION = re.compile(r"值得|推介|推薦|必玩|好玩|出色|精彩|可惜|略嫌|優點|缺點|適合")
@@ -43,6 +46,8 @@ def save(path: str) -> None:
     errors = []
     if not c:
         errors.append("candidate_id not found in data/candidates.json")
+    elif unsafe_reason(c["url"]):
+        errors.append(f"game link fails the safety check: {unsafe_reason(c['url'])}")
     for k in TEXT:
         if not isinstance(d.get(k), str) or not d[k].strip():
             errors.append(f"{k}: needs text")

@@ -60,11 +60,9 @@ SCHEMA = {
 
 
 def write_review(client: anthropic.Anthropic, c: dict) -> dict | None:
-    try:
-        text, og = page_info(c["url"])
-    except Exception as e:
-        print(f"  page fetch failed: {e}")
-        text, og = c.get("summary", ""), ""
+    text, og, playable = page_info(c["url"])  # a fetch error is retried next run
+    if not playable:
+        return {"skip": True, "skip_reason": "download only, not playable in the browser"}
     image = c.get("image") or og
     content: list[dict] = []
     if image.startswith("http"):
@@ -110,7 +108,7 @@ def main() -> None:
         print(f"- {c['title']} ({c['url']})")
         try:
             r = write_review(client, c)
-        except (anthropic.APIStatusError, anthropic.APIConnectionError, json.JSONDecodeError) as e:
+        except (anthropic.APIStatusError, anthropic.APIConnectionError, json.JSONDecodeError, OSError) as e:
             print(f"  failed, will retry next run: {e}")
             continue
         if r is None or r.get("skip"):

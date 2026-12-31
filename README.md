@@ -15,6 +15,15 @@ Every day at 09:00, on your computer (Claude desktop app scheduled task "即玩�
 
 Uses your Claude subscription. The Claude app must be open and the computer awake and online at 09:00. If the app was closed, the task runs the next time you open it.
 
+## Link safety
+
+Three checks run automatically, so no unsafe link reaches the site:
+- **Trusted sites only**: a game is listed only if it is hosted on a site in `data/trusted_domains.txt` (itch.io, newgrounds.com, poki.com, crazygames.com, js13kgames.com). Add or remove sites there.
+- **https only**: links without a secure connection are dropped.
+- **Playable in the browser**: itch.io games that only offer a download are skipped.
+
+These run in `discover.py`, `next_games.py` and `save_review.py`, and `build.py` hides any entry that fails them.
+
 ## Things you *can* do (none required)
 
 - **Ask for a specific game**: add its URL to `data/manual.txt`. It gets introduced first.

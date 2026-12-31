@@ -7,6 +7,8 @@ Sources (all public, no login):
   4. Reddit r/WebGames (often rate-limited; skipped on failure)
   5. data/manual.txt  -> any URL you paste in yourself, one per line
 
+Safety: only https links on trusted sites (data/trusted_domains.txt) are kept.
+
 Output: data/candidates.json (merged with previous runs, ranked by score).
 Run:  python scripts/discover.py
 """
@@ -69,16 +71,45 @@ def strip_tags(s: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", " ", s or "")).strip()
 
 
-def page_info(url: str) -> tuple[str, str]:
-    """Return (readable page text, og:image url) for a game page."""
+# ---------- safety ----------
+# Only games hosted on these sites (or their subdomains) are ever listed.
+# Edit data/trusted_domains.txt to add or remove sites, one per line.
+DEFAULT_TRUSTED = ["itch.io", "newgrounds.com", "poki.com", "crazygames.com", "js13kgames.com"]
+
+
+def trusted_domains() -> list[str]:
+    f = DATA / "trusted_domains.txt"
+    if not f.exists():
+        return DEFAULT_TRUSTED
+    lines = [x.strip().lower() for x in f.read_text(encoding="utf-8").splitlines()]
+    return [x for x in lines if x and not x.startswith("#")]
+
+
+def unsafe_reason(url: str) -> str | None:
+    """Why a game link must not be listed, or None if it passes."""
+    m = re.match(r"^(https?)://([^/:?#]+)", url.strip(), re.I)
+    if not m:
+        return "not a web link"
+    if m.group(1).lower() != "https":
+        return "not https"
+    host = m.group(2).lower()
+    if not any(host == d or host.endswith("." + d) for d in trusted_domains()):
+        return f"site not on the trusted list ({host})"
+    return None
+
+
+def page_info(url: str) -> tuple[str, str, bool]:
+    """Return (readable page text, og:image url, playable in browser) for a game page."""
     raw = fetch(url).decode("utf-8", "replace")
     img = ""
     m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', raw)
     if m:
         img = html.unescape(m.group(1))
+    # itch.io puts the in-browser game in an "html_embed" block; download-only pages have none.
+    playable = "html_embed" in raw if ".itch.io" in url.lower() else True
     raw = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw)
     text = re.sub(r"\s+", " ", strip_tags(raw))
-    return text[:7000], img
+    return text[:7000], img, playable
 
 
 # ---------- sources ----------
@@ -186,7 +217,12 @@ def main() -> None:
         except Exception as e:  # one broken source must not stop the run
             print(f"[skip] {name}: {e}")
             continue
+        dropped = [c for c in items if unsafe_reason(c["url"])]
+        if dropped:
+            print(f"       {len(dropped)} dropped: not https or not on a trusted site")
         for c in items:
+            if unsafe_reason(c["url"]):
+                continue
             prev = found.get(c["id"])
             if prev:  # seen on two sources -> stronger signal
                 prev["score"] = round(max(prev["score"], c["score"]) + 10, 1)
@@ -202,7 +238,7 @@ def main() -> None:
         old[k] = {**old.get(k, {}), **c}
 
     keep = [c for c in old.values()
-            if age_days(datetime.fromisoformat(c["first_seen"])) <= KEEP_DAYS]
+            if age_days(datetime.fromisoformat(c["first_seen"])) <= KEEP_DAYS and not unsafe_reason(c["url"])]
     keep.sort(key=lambda c: c["score"], reverse=True)
     OUT.write_text(json.dumps(keep, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(found)} found this run, {len(keep)} in queue -> {OUT.relative_to(ROOT)}")

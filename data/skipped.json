@@ -103,5 +103,20 @@
   "title": "Alien Blaster",
   "url": "https://goldflyer40.itch.io/alien-blaster",
   "reason": "remake using copyrighted music"
+ },
+ "4fd67e2ac82c": {
+  "title": "A fun chess game I made for my kid",
+  "url": "https://chess-in-the-park.crisp-rain-5916.chatgpt.site",
+  "reason": "site not on the trusted list"
+ },
+ "1658a48af2b5": {
+  "title": "Conway's Game of Life as a small village",
+  "url": "https://maratmingazov.github.io/conway-village",
+  "reason": "site not on the trusted list"
+ },
+ "463b106160c9": {
+  "title": "Immortal Chess",
+  "url": "https://trexgamestudio.com/games/immortal-rex-chess",
+  "reason": "site not on the trusted list"
  }
 }

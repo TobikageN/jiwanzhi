@@ -10,9 +10,13 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import sys
 from datetime import datetime, timezone
 from html import escape as e
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from discover import unsafe_reason  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
@@ -27,8 +31,13 @@ def load() -> list[dict]:
     items = []
     for p in sorted((ROOT / "content" / "reviews").glob("*.json")):
         r = json.loads(p.read_text(encoding="utf-8"))
-        if r.get("status") in ("published", "demo"):
-            items.append(r)
+        if r.get("status") not in ("published", "demo"):
+            continue
+        reason = unsafe_reason(r["url"])
+        if reason:  # never link to a game that fails the safety check
+            print(f"not shown: {p.name}: {reason}")
+            continue
+        items.append(r)
     if sum(r["status"] == "published" for r in items) >= 3:  # real reviews take over from the demos
         items = [r for r in items if r["status"] == "published"]
     items.sort(key=lambda r: (r["date"], r["slug"]), reverse=True)

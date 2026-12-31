@@ -1,8 +1,13 @@
-"""Print the next games to review (no API key needed).
+"""Print the next games to introduce (no API key needed).
 
-Lists the best-ranked games in data/candidates.json that have no review and
-were not skipped, with each game's page text, so whoever writes the review
+Lists the best-ranked games in data/candidates.json that have no entry and
+were not skipped, with each game's page text, so whoever writes the entry
 (you, or the Claude desktop scheduled task) has everything in one place.
+
+Safety checks run first: a game whose link is not https, is not on a trusted
+site (data/trusted_domains.txt), or cannot be played in the browser is
+recorded in data/skipped.json and never offered. A page that cannot be read
+right now is left for a later run.
 
 Run:  python scripts/next_games.py [how_many]   (default 5)
 """
@@ -13,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from discover import page_info  # noqa: E402
+from discover import page_info, unsafe_reason  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -25,16 +30,32 @@ def main() -> None:
     skipped_f = ROOT / "data" / "skipped.json"
     skipped = json.loads(skipped_f.read_text(encoding="utf-8")) if skipped_f.exists() else {}
     queue = [c for c in json.loads((ROOT / "data" / "candidates.json").read_text(encoding="utf-8"))
-             if c["id"] not in done and c["id"] not in skipped][:n]
+             if c["id"] not in done and c["id"] not in skipped]
+
+    out = []
     for c in queue:
-        try:
-            text, og = page_info(c["url"])
-        except Exception as e:
-            text, og = f"(page could not be read: {e})", ""
+        if len(out) >= n:
+            break
+        reason = unsafe_reason(c["url"])
+        if not reason:
+            try:
+                text, og, playable = page_info(c["url"])
+            except Exception as e:
+                print(f"(left for later, page could not be read: {c['url']}: {e})", file=sys.stderr)
+                continue
+            if not playable:
+                reason = "download only, not playable in the browser"
+        if reason:
+            skipped[c["id"]] = {"title": c["title"], "url": c["url"], "reason": reason}
+            print(f"(skipped automatically: {c['title']}: {reason})", file=sys.stderr)
+            continue
         c["image"] = c.get("image") or og
         c["page_text"] = text
+        out.append(c)
+
+    skipped_f.write_text(json.dumps(skipped, ensure_ascii=False, indent=1), encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
-    print(json.dumps(queue, ensure_ascii=False, indent=1))
+    print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

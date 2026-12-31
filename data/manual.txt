@@ -1,2 +1,3 @@
-# 想指定評測某個遊戲？把網址貼在這裡，一行一個（# 開頭的行會被忽略）。
-# 下次自動執行時會優先評測。
+# 想加入某個遊戲？把網址貼在這裡，一行一個（# 開頭的行會被忽略）。
+# Paste game links here, one per line. They are introduced first on the next daily run.
+# 可以是 itch.io 等平台，也可以是開發者自己的網站（會標示「個人網站」，並須通過安全檢查）。

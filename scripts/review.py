@@ -23,7 +23,7 @@ from pathlib import Path
 import anthropic
 
 sys.path.insert(0, str(Path(__file__).parent))
-from discover import page_info  # noqa: E402
+from discover import page_info, unsafe_reason  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CANDIDATES = ROOT / "data" / "candidates.json"
@@ -60,9 +60,10 @@ SCHEMA = {
 
 
 def write_review(client: anthropic.Anthropic, c: dict) -> dict | None:
-    text, og, playable = page_info(c["url"])  # a fetch error is retried next run
-    if not playable:
-        return {"skip": True, "skip_reason": "download only, not playable in the browser"}
+    text, og, problem = page_info(c["url"])  # a fetch error is retried next run
+    problem = unsafe_reason(c["url"], c.get("personal", False)) or problem
+    if problem:
+        return {"skip": True, "skip_reason": problem}
     image = c.get("image") or og
     content: list[dict] = []
     if image.startswith("http"):
@@ -122,8 +123,9 @@ def main() -> None:
             "status": "published" if AUTO_PUBLISH else "draft",
             "date": date,
             "slug": slug,
-            "title_original": c["title"],
+            "title_original": c["title"] or r.get("title_zh", ""),
             "url": c["url"],
+            "personal": bool(c.get("personal")),
             "image": r.pop("_image", ""),
             "source": c["source"],
             "discussion": c.get("discussion", ""),

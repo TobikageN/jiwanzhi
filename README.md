@@ -17,12 +17,17 @@ Uses your Claude subscription. The Claude app must be open and the computer awak
 
 ## Link safety
 
-Three checks run automatically, so no unsafe link reaches the site:
-- **Trusted sites only**: a game is listed only if it is hosted on a site in `data/trusted_domains.txt` (itch.io, newgrounds.com, poki.com, crazygames.com, js13kgames.com). Add or remove sites there.
-- **https only**: links without a secure connection are dropped.
-- **Playable in the browser**: itch.io games that only offer a download are skipped.
+- **Found automatically**: a game is listed only if it is an `https` link on a site in `data/trusted_domains.txt` (itch.io, newgrounds.com, poki.com, crazygames.com, js13kgames.com). itch.io games that only offer a download are skipped.
+- **Added by hand** (`data/manual.txt`): the game may also be on the developer's own site ("personal site": GitHub Pages, Cloudflare Pages, Netlify, Vercel or their own domain). It must still be `https` and pass extra checks:
+  - its site is not on the free [Block List Project](https://github.com/blocklistproject/Lists) malware, phishing or scam lists (cached in `data/.cache`, refreshed daily);
+  - the page does not ask for a password or card details, does not redirect elsewhere unsafely, and does not start a file download.
+- Personal-site entries carry a 「個人網站」 badge and a safety note, and every entry shows where it is hosted (架設平台).
 
 These run in `discover.py`, `next_games.py` and `save_review.py`, and `build.py` hides any entry that fails them.
+
+## Adding a game yourself
+
+Send the link to Claude, or open `data/manual.txt` on GitHub, tap the pencil icon, paste the link on a new line and commit. The next daily run introduces it first.
 
 ## Things you *can* do (none required)
 

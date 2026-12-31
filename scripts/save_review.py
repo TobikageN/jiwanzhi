@@ -46,8 +46,12 @@ def save(path: str) -> None:
     errors = []
     if not c:
         errors.append("candidate_id not found in data/candidates.json")
-    elif unsafe_reason(c["url"]):
-        errors.append(f"game link fails the safety check: {unsafe_reason(c['url'])}")
+    else:
+        reason = unsafe_reason(c["url"], c.get("personal", False))
+        if reason:
+            errors.append(f"game link fails the safety check: {reason}")
+        if not (c.get("title") or str(d.get("title_original", "")).strip()):
+            errors.append("title_original: the game's own name is needed (links added by hand have none)")
     for k in TEXT:
         if not isinstance(d.get(k), str) or not d[k].strip():
             errors.append(f"{k}: needs text")
@@ -78,7 +82,8 @@ def save(path: str) -> None:
     slug = re.sub(r"[^a-z0-9-]+", "-", str(d.get("slug", "")).lower()).strip("-") or c["id"]
     review = {
         "candidate_id": c["id"], "status": "published", "date": date, "slug": slug,
-        "title_original": c["title"], "url": c["url"], "image": d.get("image") or c.get("image", ""),
+        "title_original": c.get("title") or d["title_original"].strip(), "url": c["url"],
+        "personal": bool(c.get("personal")), "image": d.get("image") or c.get("image", ""),
         "source": c["source"], "discussion": c.get("discussion", ""), "price": d.get("price") or c.get("price", ""),
         **{k: d[k] for k in TEXT + LISTS + ["genre"]},
     }

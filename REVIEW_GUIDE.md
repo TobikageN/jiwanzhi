@@ -15,7 +15,11 @@ For whoever writes the entries: the daily Claude desktop task, or you by hand.
 - 用「玩家」稱呼遊玩的人，語氣平實、清楚。
 
 ## 連結安全
-`next_games.py` 會自動略過非 https、不在 `data/trusted_domains.txt` 可信網站名單上、或只能下載不能在瀏覽器玩的遊戲，`save_review.py` 亦會拒絕儲存這類遊戲。不要手動繞過這些檢查。
+- 自動找到的遊戲，只收錄 https、而且放在 `data/trusted_domains.txt` 可信網站名單上的遊戲。
+- 由網站主人手動加入 `data/manual.txt` 的連結，可以是開發者自己的網站（「個人網站」，例如 GitHub Pages、Cloudflare Pages 或自己的網址）。這類連結須通過額外檢查：https、不在惡意／釣魚／詐騙網站名單上、網頁不要求密碼或信用卡資料、不會直接下載檔案。
+- `next_games.py` 會自動略過不合格的遊戲，`save_review.py` 亦會拒絕儲存。不要手動繞過這些檢查。
+- 手動加入的連結沒有遊戲名稱，草稿要加上 `"title_original"`，填上遊戲本身的名稱（從 page_text 取得）。
+- 網站會自動標示「個人網站」並列出架設平台，簡介內文不需要再寫。
 
 ## 略過（用 `--skip`）
 遇到以下情況不寫簡介，改為記錄略過原因：不是遊戲（工具、模擬器、作業系統移植等）、成人或色情內容、血腥獵奇、賭博、仇恨內容、真實進行中的戰爭等政治題材、看來無法在瀏覽器直接玩、資料太少無法介紹。

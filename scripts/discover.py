@@ -5,9 +5,11 @@ Sources (all public, no login):
   2. itch.io "Newest" web games          -> high volume, low signal
   3. Hacker News "Show HN" posts about games (Algolia API)
   4. Reddit r/WebGames (often rate-limited; skipped on failure)
-  5. data/manual.txt  -> any URL you paste in yourself, one per line
+  5. data/manual.txt  -> any URL you paste in yourself, one per line (may be a personal site)
 
-Safety: only https links on trusted sites (data/trusted_domains.txt) are kept.
+Safety: games found automatically are kept only if they are https links on trusted
+sites (data/trusted_domains.txt). Links in data/manual.txt may also be on a developer's
+own site ("personal site"), if they pass the extra checks in page_info().
 
 Output: data/candidates.json (merged with previous runs, ranked by score).
 Run:  python scripts/discover.py
@@ -72,9 +74,31 @@ def strip_tags(s: str) -> str:
 
 
 # ---------- safety ----------
-# Only games hosted on these sites (or their subdomains) are ever listed.
+# Games found automatically are listed only if hosted on these sites (or their subdomains).
 # Edit data/trusted_domains.txt to add or remove sites, one per line.
 DEFAULT_TRUSTED = ["itch.io", "newgrounds.com", "poki.com", "crazygames.com", "js13kgames.com"]
+
+# Games on a developer's own site ("personal site" entries) are only taken from links
+# added by hand to data/manual.txt, and must pass the extra checks in page_info().
+SHARED_HOSTS = {
+    "github.io": "GitHub Pages", "pages.dev": "Cloudflare Pages", "workers.dev": "Cloudflare Workers",
+    "netlify.app": "Netlify", "vercel.app": "Vercel", "gitlab.io": "GitLab Pages",
+    "web.app": "Firebase", "firebaseapp.com": "Firebase", "glitch.me": "Glitch",
+    "tcloudbase.com": "騰訊雲", "patch.gg": "patch.gg",
+}
+# Free malware / phishing / scam domain lists (no key needed), refreshed once a day.
+BLOCKLISTS = [f"https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/{n}-nl.txt"
+              for n in ("malware", "phishing", "scam")]
+DOWNLOAD_EXT = re.compile(r"\.(exe|msi|apk|dmg|pkg|bat|cmd|scr|jar|zip|rar|7z)(\?|#|$)", re.I)
+
+
+def host_of(url: str) -> str:
+    m = re.match(r"^https?://([^/:?#]+)", url.strip(), re.I)
+    return m.group(1).lower() if m else ""
+
+
+def _under(host: str, domains) -> str | None:
+    return next((d for d in domains if host == d or host.endswith("." + d)), None)
 
 
 def trusted_domains() -> list[str]:
@@ -85,31 +109,106 @@ def trusted_domains() -> list[str]:
     return [x for x in lines if x and not x.startswith("#")]
 
 
-def unsafe_reason(url: str) -> str | None:
-    """Why a game link must not be listed, or None if it passes."""
+def is_trusted(url: str) -> bool:
+    return bool(_under(host_of(url), trusted_domains()))
+
+
+def host_label(url: str) -> str:
+    """Where the game is hosted, in words for readers: 'itch.io', 'GitHub Pages', or the site's own domain."""
+    host = host_of(url)
+    d = _under(host, trusted_domains())
+    if d:
+        return d
+    d = _under(host, SHARED_HOSTS)
+    if d:
+        return SHARED_HOSTS[d]
+    return f"開發者自設網站（{host.removeprefix('www.')}）"
+
+
+_blocked_cache: dict[str, bool] = {}
+
+
+def blocklisted(host: str) -> bool:
+    """True if the host or any parent domain is on a malware, phishing or scam list."""
+    if host in _blocked_cache:
+        return _blocked_cache[host]
+    parts = host.split(".")
+    names = {".".join(parts[i:]) for i in range(len(parts) - 1)}
+    cache = DATA / ".cache"
+    cache.mkdir(exist_ok=True)
+    hit = False
+    for url in BLOCKLISTS:
+        f = cache / url.rsplit("/", 1)[1]
+        if not f.exists() or time.time() - f.stat().st_mtime > 86400:
+            try:
+                f.write_bytes(fetch(url, timeout=120))
+            except Exception as e:
+                if not f.exists():
+                    raise RuntimeError(f"blocklist unavailable: {e}")
+        with f.open(encoding="utf-8", errors="replace") as fh:
+            if any(line.strip().lower() in names for line in fh):
+                hit = True
+                break
+    _blocked_cache[host] = hit
+    return hit
+
+
+def unsafe_reason(url: str, personal: bool = False) -> str | None:
+    """Why a game link must not be listed, or None if it passes.
+
+    personal=True allows a developer's own site (links added by hand), which must
+    then not be on a malware/phishing/scam list."""
     m = re.match(r"^(https?)://([^/:?#]+)", url.strip(), re.I)
     if not m:
         return "not a web link"
     if m.group(1).lower() != "https":
         return "not https"
-    host = m.group(2).lower()
-    if not any(host == d or host.endswith("." + d) for d in trusted_domains()):
-        return f"site not on the trusted list ({host})"
+    if is_trusted(url):
+        return None
+    if not personal:
+        return f"site not on the trusted list ({host_of(url)})"
+    if DOWNLOAD_EXT.search(url):
+        return "link is a file download"
+    if blocklisted(host_of(url)):
+        return f"site is on a malware, phishing or scam list ({host_of(url)})"
     return None
 
 
-def page_info(url: str) -> tuple[str, str, bool]:
-    """Return (readable page text, og:image url, playable in browser) for a game page."""
-    raw = fetch(url).decode("utf-8", "replace")
+def page_info(url: str) -> tuple[str, str, str | None]:
+    """Return (readable page text, og:image url, problem) for a game page.
+
+    problem is None when the page looks safe and playable in the browser, else why not."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        final = r.geturl()
+        ctype = r.headers.get("Content-Type", "")
+        dispo = r.headers.get("Content-Disposition", "")
+        raw = r.read(3_000_000).decode("utf-8", "replace")
     img = ""
     m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', raw)
     if m:
         img = html.unescape(m.group(1))
-    # itch.io puts the in-browser game in an "html_embed" block; download-only pages have none.
-    playable = "html_embed" in raw if ".itch.io" in url.lower() else True
+    problem = None
+    if "attachment" in dispo.lower() or "html" not in ctype.lower():
+        problem = "link downloads a file instead of opening a web page"
+    elif ".itch.io" in url.lower():
+        # itch.io puts the in-browser game in an "html_embed" block; download-only pages have none.
+        if "html_embed" not in raw:
+            problem = "download only, not playable in the browser"
+    elif not is_trusted(url):
+        if not final.lower().startswith("https://"):
+            problem = "page redirects to a non-https address"
+        elif host_of(final) != host_of(url) and unsafe_reason(final, personal=True):
+            problem = f"page redirects to an unsafe site ({host_of(final)})"
+        elif re.search(r"<input[^>]+type=[\"']?password", raw, re.I):
+            problem = "page asks for a password"
+        elif re.search(r"cc-number|card-?number|cardnumber|\bcvv\b|\bcvc\b", raw, re.I):
+            problem = "page asks for card details"
+        elif re.search(r"(http-equiv=[\"']?refresh[^>]+|location(\.href)?\s*=\s*[\"'])[^\"'>]*" + DOWNLOAD_EXT.pattern, raw, re.I):
+            problem = "page sends the player to a file download"
     raw = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw)
     text = re.sub(r"\s+", " ", strip_tags(raw))
-    return text[:7000], img, playable
+    return text[:7000], img, problem
 
 
 # ---------- sources ----------
@@ -192,6 +291,7 @@ def manual() -> list[dict]:
         line = line.strip()
         if line.startswith("http"):
             out.append({"id": cid(line), "title": "", "url": norm_url(line), "source": "手動加入",
+                        "personal": not is_trusted(line),
                         "image": "", "summary": "", "price": "", "hints": [],
                         "created": NOW.isoformat(), "score": 100})  # manual picks go first
     return out
@@ -217,11 +317,10 @@ def main() -> None:
         except Exception as e:  # one broken source must not stop the run
             print(f"[skip] {name}: {e}")
             continue
-        dropped = [c for c in items if unsafe_reason(c["url"])]
-        if dropped:
-            print(f"       {len(dropped)} dropped: not https or not on a trusted site")
         for c in items:
-            if unsafe_reason(c["url"]):
+            reason = unsafe_reason(c["url"], c.get("personal", False))
+            if reason:
+                print(f"       dropped {c['url']}: {reason}")
                 continue
             prev = found.get(c["id"])
             if prev:  # seen on two sources -> stronger signal
@@ -238,7 +337,7 @@ def main() -> None:
         old[k] = {**old.get(k, {}), **c}
 
     keep = [c for c in old.values()
-            if age_days(datetime.fromisoformat(c["first_seen"])) <= KEEP_DAYS and not unsafe_reason(c["url"])]
+            if age_days(datetime.fromisoformat(c["first_seen"])) <= KEEP_DAYS and not unsafe_reason(c["url"], c.get("personal", False))]
     keep.sort(key=lambda c: c["score"], reverse=True)
     OUT.write_text(json.dumps(keep, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(found)} found this run, {len(keep)} in queue -> {OUT.relative_to(ROOT)}")

@@ -16,7 +16,7 @@ from html import escape as e
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from discover import unsafe_reason  # noqa: E402
+from discover import host_label, unsafe_reason  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
@@ -33,7 +33,7 @@ def load() -> list[dict]:
         r = json.loads(p.read_text(encoding="utf-8"))
         if r.get("status") not in ("published", "demo"):
             continue
-        reason = unsafe_reason(r["url"])
+        reason = unsafe_reason(r["url"], r.get("personal", False))
         if reason:  # never link to a game that fails the safety check
             print(f"not shown: {p.name}: {reason}")
             continue
@@ -93,7 +93,10 @@ def page(title: str, body: str, desc: str = TAGLINE, image: str = "", path: str 
 
 
 def demo_badge(r: dict) -> str:
-    return '<span class="demo">示範</span>' if r.get("status") == "demo" else ""
+    b = '<span class="demo">示範</span>' if r.get("status") == "demo" else ""
+    if r.get("personal"):
+        b += ' <span class="personal" title="遊戲放在開發者自己的網站">個人網站</span>'
+    return b
 
 
 def card(r: dict) -> str:
@@ -133,6 +136,14 @@ def index(items: list[dict]) -> str:
     return page(SITE, body, image=f["image"])
 
 
+def personal_note(r: dict) -> str:
+    if not r.get("personal"):
+        return ""
+    return ("<p class=\"warn\"><b>個人網站</b>這個遊戲放在開發者自己的網站，沒有經過大型遊戲平台審核。"
+            "本站已檢查連結使用 https 加密、不在已知的惡意或詐騙網站名單上、網頁不要求密碼或信用卡資料，"
+            "但無法保證完全安全。遊玩時請勿下載任何檔案，也不要輸入密碼或個人資料。</p>")
+
+
 def review_page(r: dict, items: list[dict]) -> str:
     paras = "".join(f"<p>{e(p)}</p>" for p in r["body"])
     tags = " ".join(f'<span class="tag">{e(t)}</span>' for t in r.get("tags", []))
@@ -155,7 +166,9 @@ def review_page(r: dict, items: list[dict]) -> str:
     <div class="fact"><b>裝置</b>{e(r['devices'])}</div>
     <div class="fact"><b>遊玩時間</b>{e(r['play_time'])}</div>
     <div class="fact"><b>語言</b>{e(r['languages'])}</div>
+    <div class="fact"><b>架設平台</b>{e(host_label(r['url']))}</div>
   </div>
+  {personal_note(r)}
   <h2>遊戲簡介</h2>
   {paras}
   <h2>怎樣玩</h2>
@@ -174,6 +187,8 @@ def about() -> str:
 <p>{SITE}專門介紹「打開瀏覽器就能玩」的網頁遊戲（HTML5／Web 遊戲）。每天我們會自動搜羅 itch.io、Hacker News 等平台上剛推出或人氣急升的新遊戲，篩走非遊戲、成人內容和無法直接在瀏覽器玩的作品，再以繁體中文介紹遊戲的內容和玩法。</p>
 <h2>簡介怎樣寫？</h2>
 <p>每篇簡介只根據遊戲官方頁面的文字和圖片，客觀介紹遊戲是甚麼、怎樣玩、支援甚麼裝置和語言，不作評分或評論。好不好玩，就留給你親自試試。</p>
+<h2>遊戲從哪裏來？</h2>
+<p>大部分遊戲來自 itch.io 等大型遊戲平台。另外，我們也會收錄個人開發者放在自己網站的遊戲，例如放在 GitHub Pages 或 Cloudflare 的作品；這類遊戲會標示「個人網站」，並在每篇簡介列出架設平台。收錄前會檢查連結使用 https 加密、不在已知的惡意或詐騙網站名單上、網頁不要求密碼或信用卡資料，也不會直接下載檔案。不過個人網站沒有平台審核，遊玩時請勿下載檔案或輸入密碼。</p>
 <h2>版權說明</h2>
 <p>遊戲版權屬各開發者所有，本站只作介紹及連結，不轉載遊戲檔案。</p>
 <h2>開發者想被介紹？</h2>

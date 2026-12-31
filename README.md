@@ -1,6 +1,6 @@
 # 網頁遊 WebPlayLand — 自動化網頁遊戲簡介網站
 
-Live site: https://webplayland.pages.dev/ (Cloudflare Pages; the GitHub Pages copy at https://tobikagen.github.io/jiwanzhi/ is also still built)
+Live site: https://webplayland.pages.dev/ (Cloudflare Pages)
 
 A site in Traditional Chinese (HK/TW) that introduces newly launched browser games (descriptions only, no scores or opinions). It updates itself every day. No API key is needed.
 
@@ -10,7 +10,7 @@ Every day at 09:00, on your computer (Claude desktop app scheduled task "網頁�
  ├─ scripts/next_games.py   → lists the best-ranked games without an entry yet, with each game's page text
  ├─ Claude writes intros    → follows REVIEW_GUIDE.md (describe, never judge), skips non-games and adult content
  ├─ scripts/save_review.py  → checks each entry and saves it to content/reviews/
- └─ git push → GitHub Actions builds the site and publishes it to GitHub Pages
+ └─ git push → Cloudflare Pages builds and publishes the site (GitHub Actions only checks the build)
 ```
 
 Uses your Claude subscription. The Claude app must be open and the computer awake and online at 09:00. If the app was closed, the task runs the next time you open it.

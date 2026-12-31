@@ -1,44 +1,24 @@
-# Rebuilds and publishes the site to GitHub Pages whenever new reviews are pushed.
-# The daily discovery + review writing runs in the Claude desktop app (scheduled task),
-# which pushes new reviews here. No API key is needed on GitHub.
-name: daily
+# Checks that the site still builds whenever something is pushed.
+# Publishing is done by Cloudflare Pages (https://webplayland.pages.dev), which
+# rebuilds the site by itself on every push to main. The daily discovery and
+# writing runs in the Claude desktop app (scheduled task), which pushes here.
+name: build check
 
 on:
   push:
     branches: [main]
-  workflow_dispatch: {}      # "Run workflow" button to rebuild by hand
-  workflow_call: {}          # used by admin.yml to republish after a takedown
+  workflow_dispatch: {}      # "Run workflow" button to check by hand
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main                # latest main, including a change admin.yml just pushed
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Build site
-        env:
-          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
-          BASE_PATH: /${{ github.event.repository.name }}/
         run: python scripts/build.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: deploy
-        uses: actions/deploy-pages@v4

@@ -1,6 +1,6 @@
 {
  "candidate_id": "eda92b546d7f",
- "status": "published",
+ "status": "hidden",
  "date": "2026-12-31",
  "slug": "deadfly",
  "title_original": "死烏蠅！",
@@ -24,5 +24,7 @@
   "香港",
   "搗亂"
  ],
- "genre": "動作"
+ "genre": "動作",
+ "hidden_reason": "測試",
+ "hidden_date": "2026-12-31"
 }

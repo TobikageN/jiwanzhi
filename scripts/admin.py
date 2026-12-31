@@ -3,6 +3,8 @@
     python scripts/admin.py hide    <game> [reason]
     python scripts/admin.py restore <game>
     python scripts/admin.py list
+    python scripts/admin.py hot     <game>   (tag 熱門: pinned to the top)
+    python scripts/admin.py unhot   <game>
 
 <game> is the game's code (the part after /r/ in its address, e.g. deadfly),
 its Chinese or original title, or its link. A hidden entry stays in
@@ -61,7 +63,7 @@ def report(text: str) -> None:
 
 
 def main() -> None:
-    if len(sys.argv) < 2 or sys.argv[1] not in ("hide", "restore", "list"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("hide", "restore", "list", "hot", "unhot"):
         sys.exit(__doc__)
     action = sys.argv[1]
     if action == "list":
@@ -69,11 +71,25 @@ def main() -> None:
         report(f"### 已下架：{len(hidden)} 個\n")
         for r in hidden:
             report(f"- `{r['slug']}` {r['title_zh']}（{r.get('hidden_date', '')}）{r.get('hidden_reason', '')}")
+        hot = [r for _, r in entries() if r.get("hot")]
+        report(f"\n### 熱門（置頂）：{len(hot)} 個\n")
+        for r in hot:
+            report(f"- `{r['slug']}` {r['title_zh']}")
         return
     if len(sys.argv) < 3 or not sys.argv[2].strip():
         sys.exit("Say which game: its code, title or link.")
     path, r = find(sys.argv[2])
-    if action == "hide":
+    if action in ("hot", "unhot"):
+        want = action == "hot"
+        if bool(r.get("hot")) == want:
+            report(f"「{r['title_zh']}」（{r['slug']}）已經{'是' if want else '不是'}熱門。")
+            return
+        if want:
+            r["hot"] = True
+        else:
+            r.pop("hot", None)
+        report(f"已{'加上' if want else '取消'}「{r['title_zh']}」（{r['slug']}）的熱門標籤。網站會在幾分鐘內更新。")
+    elif action == "hide":
         if r.get("status") == "hidden":
             report(f"「{r['title_zh']}」（{r['slug']}）已經下架。")
             return

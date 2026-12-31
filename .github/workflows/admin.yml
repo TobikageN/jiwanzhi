@@ -9,7 +9,7 @@ on:
       action:
         description: "要做甚麼"
         type: choice
-        options: [下架, 重新上架, 列出已下架]
+        options: [下架, 重新上架, 設為熱門, 取消熱門, 列出已下架]
         default: 下架
       game:
         description: "遊戲代號（網址 /r/ 後面的部分，例如 deadfly）、名稱或連結"
@@ -46,6 +46,8 @@ jobs:
           case "$ACTION" in
             下架) python scripts/admin.py hide "$GAME" "$REASON" ;;
             重新上架) python scripts/admin.py restore "$GAME" ;;
+            設為熱門) python scripts/admin.py hot "$GAME" ;;
+            取消熱門) python scripts/admin.py unhot "$GAME" ;;
             *) python scripts/admin.py list ;;
           esac
       - id: commit

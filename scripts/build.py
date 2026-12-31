@@ -40,7 +40,8 @@ def load() -> list[dict]:
         items.append(r)
     if sum(r["status"] == "published" for r in items) >= 3:  # real reviews take over from the demos
         items = [r for r in items if r["status"] == "published"]
-    items.sort(key=lambda r: (r["date"], r["slug"]), reverse=True)
+    # Entries tagged 熱門 ("hot": true) stay at the top whatever their date.
+    items.sort(key=lambda r: (bool(r.get("hot")), r["date"], r["slug"]), reverse=True)
     return items
 
 
@@ -100,8 +101,10 @@ def page(title: str, body: str, desc: str = TAGLINE, image: str = "", path: str 
 </html>"""
 
 
-def demo_badge(r: dict) -> str:
+def demo_badge(r: dict, hot: bool = True) -> str:
     b = '<span class="demo">示範</span>' if r.get("status") == "demo" else ""
+    if hot and r.get("hot"):
+        b = '<span class="hot">熱門</span> ' + b
     if r.get("personal"):
         b += ' <span class="personal" title="遊戲放在開發者自己的網站">個人網站</span>'
     return b
@@ -131,7 +134,7 @@ def index(items: list[dict]) -> str:
 <a class="feature" href="{BASE}r/{f['slug']}/">
   <div class="cover" style="{cover(f)}"></div>
   <div class="body">
-    <span class="verdict">最新上架</span> {demo_badge(f)}
+    <span class="verdict">{"熱門" if f.get("hot") else "最新上架"}</span> {demo_badge(f, hot=False)}
     <h2>{e(f['title_zh'])}</h2>
     <p class="oneliner" style="margin:0 0 12px">{e(f['one_liner'])}</p>
     <span class="tag">{e(f['genre'])}</span> <small style="color:var(--muted)">{e(f['devices'])}・{e(f['play_time'])}</small>
@@ -164,7 +167,7 @@ def review_page(r: dict, items: list[dict]) -> str:
     <h1>{e(r['title_zh'])}</h1>
     <div class="orig">{e(r['title_original'])}</div>
     <p class="oneliner">{e(r['one_liner'])}</p>
-    <a class="btn" href="{e(r['url'])}" rel="noopener" target="_blank">▶ 立即試玩</a>
+    <a class="btn" href="{e(r['url'])}" rel="noopener" target="_blank">{e(r.get("button") or "▶ 立即試玩")}</a>
   </div>
 </section>
 <div class="article">
@@ -208,7 +211,8 @@ def admin(items: list[dict]) -> str:
   <li>在下面找到遊戲，按「複製代號」。</li>
   <li>按 <a class="btn small" href="{action}" target="_blank" rel="noopener">開啟 GitHub 管理</a>，登入 GitHub。</li>
   <li>按右邊的「Run workflow」，「要做甚麼」揀「下架」，把代號貼在「遊戲代號」，再按綠色的「Run workflow」。</li>
-  <li>大約 1 至 2 分鐘後，遊戲會從網站消失。要放回，同樣步驟揀「重新上架」；揀「列出已下架」可以查看所有已下架的遊戲。</li>
+  <li>大約 1 至 2 分鐘後，遊戲會從網站消失。要放回，同樣步驟揀「重新上架」；揀「列出已下架」可以查看所有已下架及熱門的遊戲。</li>
+  <li>想將遊戲置頂：同樣步驟揀「設為熱門」，遊戲會加上「熱門」標籤並排在最前，不論發佈日期；揀「取消熱門」就會回復按日期排列。</li>
 </ol>
 <input id="aq" class="search" type="search" placeholder="搜尋遊戲名稱或代號…" aria-label="搜尋遊戲" style="max-width:none;margin:8px 0 14px">
 <p class="muted">目前上架：{len(items)} 個</p>

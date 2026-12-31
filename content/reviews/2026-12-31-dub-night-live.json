@@ -1,0 +1,34 @@
+{
+ "candidate_id": "steam-5099290",
+ "status": "published",
+ "hot": true,
+ "date": "2026-12-31",
+ "slug": "dub-night-live",
+ "title_original": "Dub Night Live",
+ "url": "https://store.steampowered.com/app/5099290/",
+ "personal": false,
+ "image": "covers/dub-night-live.jpg",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "NT$76（Steam 冬季特賣期間 NT$57）",
+ "button": "▶ 前往 Steam 頁面",
+ "title_zh": "Dub Night Live",
+ "one_liner": "把短片原聲消音，2 至 8 人各自配音，錄完一齊睇成品。",
+ "how_to_play": "揀一段短片，把朋友拉到各個角色。台詞會以卡拉 OK 方式逐句提示，跟住節奏對住咪錄音，可以重錄。全部人錄完之後，一齊觀看合成好的短片，再投票選出最佳配音。",
+ "devices": "電腦（Windows、macOS），需要咪",
+ "play_time": "每段短片數分鐘",
+ "languages": "繁體中文等多種介面語言",
+ "body": [
+  "《Dub Night Live》是一款多人配音派對遊戲，由 Dubster Games 開發，2026 年 10 月 13 日在 Steam 推出。注意：這不是網頁遊戲，要在 Steam 購買並下載到電腦上玩。",
+  "遊戲會把短片角色的原聲消音，由 2 至 8 名玩家分配角色、各自配音。預設是全部人同時錄音，錄音期間聽不到對方，要等一齊觀看成品時才會聽到整段對話。兩名玩家揀同一個角色時會進入對決，由全體玩家投票。房主亦可以改為輪流錄音。",
+  "短片來自 Steam 工作坊，數量超過 1,000 部。遊戲內建片段編輯器，可以匯入最長 3 分 30 秒的影片，自動分離人聲並保留背景音樂，再自行加入台詞、角色和 17 種語音特效。完成的配音可以匯出成 MP4 分享。亦設有單人模式，可以一個人配全部角色。",
+  "遊戲在 2026 年 12 月因韓國 T1 戰隊選手直播遊玩而在社群上廣傳，台灣網民亦把台劇片段重新配音並分享到 Threads。"
+ ],
+ "tags": [
+  "配音",
+  "派對",
+  "多人",
+  "Steam"
+ ],
+ "genre": "多人"
+}

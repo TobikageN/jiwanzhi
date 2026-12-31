@@ -1,0 +1,28 @@
+{
+ "candidate_id": "7dc957533734",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "taipei-main-station",
+ "title_original": "台北車站 BL12 · 板南線月台漫遊",
+ "url": "https://taipei-main-station.pages.dev",
+ "personal": true,
+ "image": "https://taipei-main-station.pages.dev/bl12-b3.jpg",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "台北車站 BL12 板南線月台漫遊",
+ "one_liner": "以第一人稱走進台北車站 B3 的板南線月台。",
+ "how_to_play": "用畫面控制或鍵盤移動、轉動視角。",
+ "devices": "電腦及手機",
+ "play_time": "約 5 至 15 分鐘",
+ "languages": "中文",
+ "body": [
+  "《台北車站 BL12》是一款第一人稱 3D 漫遊遊戲。玩家走進台北車站 B3，在板南線第 3、4 月台等車；末班車離站後，可以打開手電筒走過無人的月台。開發者仍在持續更新。"
+ ],
+ "tags": [
+  "3D",
+  "捷運",
+  "台北"
+ ],
+ "genre": "模擬"
+}

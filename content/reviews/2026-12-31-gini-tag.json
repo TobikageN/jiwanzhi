@@ -1,0 +1,28 @@
+{
+ "candidate_id": "e08d4652308e",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "gini-tag",
+ "title_original": "기니 꼬리잡기",
+ "url": "https://gini-tag.ginir.workers.dev",
+ "personal": true,
+ "image": "https://gini-tag.ginir.workers.dev/assets/card.jpg?v=3",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "天竺鼠抓尾巴",
+ "one_liner": "天竺鼠排成一列，抓住對手的尾巴。",
+ "how_to_play": "控制天竺鼠移動，跟隨隊伍並追捕對手尾巴。",
+ "devices": "電腦及手機",
+ "play_time": "每局約 3 分鐘",
+ "languages": "韓文、繁體中文等",
+ "body": [
+  "《기니 꼬리잡기》是韓國開發者製作的即時多人遊戲。玩家扮演天竺鼠，貼在朋友後面排成一列，同時設法抓住其他隊伍的尾巴。網站提供繁體中文介面。"
+ ],
+ "tags": [
+  "天竺鼠",
+  "即時對戰",
+  "韓國"
+ ],
+ "genre": "多人"
+}

@@ -125,32 +125,33 @@ def host_label(url: str) -> str:
     return f"開發者自設網站（{host.removeprefix('www.')}）"
 
 
-_blocked_cache: dict[str, bool] = {}
+_blocked: set[str] | None = None
+
+
+def _blocklist() -> set[str]:
+    """All domains on the lists, loaded once per run (downloaded at most once a day)."""
+    global _blocked
+    if _blocked is None:
+        cache = DATA / ".cache"
+        cache.mkdir(exist_ok=True)
+        _blocked = set()
+        for url in BLOCKLISTS:
+            f = cache / url.rsplit("/", 1)[1]
+            if not f.exists() or time.time() - f.stat().st_mtime > 86400:
+                try:
+                    f.write_bytes(fetch(url, timeout=120))
+                except Exception as e:
+                    if not f.exists():
+                        raise RuntimeError(f"blocklist unavailable: {e}")
+            with f.open(encoding="utf-8", errors="replace") as fh:
+                _blocked.update(line.strip().lower() for line in fh if line[:1] not in "#\n")
+    return _blocked
 
 
 def blocklisted(host: str) -> bool:
     """True if the host or any parent domain is on a malware, phishing or scam list."""
-    if host in _blocked_cache:
-        return _blocked_cache[host]
     parts = host.split(".")
-    names = {".".join(parts[i:]) for i in range(len(parts) - 1)}
-    cache = DATA / ".cache"
-    cache.mkdir(exist_ok=True)
-    hit = False
-    for url in BLOCKLISTS:
-        f = cache / url.rsplit("/", 1)[1]
-        if not f.exists() or time.time() - f.stat().st_mtime > 86400:
-            try:
-                f.write_bytes(fetch(url, timeout=120))
-            except Exception as e:
-                if not f.exists():
-                    raise RuntimeError(f"blocklist unavailable: {e}")
-        with f.open(encoding="utf-8", errors="replace") as fh:
-            if any(line.strip().lower() in names for line in fh):
-                hit = True
-                break
-    _blocked_cache[host] = hit
-    return hit
+    return any(".".join(parts[i:]) in _blocklist() for i in range(len(parts) - 1))
 
 
 def unsafe_reason(url: str, personal: bool = False) -> str | None:

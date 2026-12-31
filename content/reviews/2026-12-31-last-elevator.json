@@ -1,0 +1,28 @@
+{
+ "candidate_id": "a6be08ece2fb",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "last-elevator",
+ "title_original": "最後のエレベーター",
+ "url": "https://tesaguridesu.com/games/fiftieth-floor",
+ "personal": true,
+ "image": "https://tesaguridesu.com/games/fiftieth-floor/media/fiftieth-floor-ja-link-card.jpg",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "最後一部電梯",
+ "one_liner": "電梯由 50 樓落到 1 樓，只讓人類進入，在怪物衝入前關門。",
+ "how_to_play": "看準時機按「關」掣關門。",
+ "devices": "電腦及手機",
+ "play_time": "約 5 分鐘",
+ "languages": "日文、英文、韓文、中文",
+ "body": [
+  "《最後のエレベーター》是一款判斷遊戲。電梯由 50 樓向 1 樓下降，每層都有人逃過來；玩家要在他們進入後、背後的怪物衝入前按「關」，目標是救出全部 15 人。"
+ ],
+ "tags": [
+  "電梯",
+  "判斷",
+  "日本"
+ ],
+ "genre": "恐怖"
+}

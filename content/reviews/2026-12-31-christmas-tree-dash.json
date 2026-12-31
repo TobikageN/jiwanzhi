@@ -1,0 +1,28 @@
+{
+ "candidate_id": "2ffdfcfca309",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "christmas-tree-dash",
+ "title_original": "移動聖誕樹",
+ "url": "https://thortsui.github.io/Chistmax-tree-dash",
+ "personal": true,
+ "image": "covers/christmas-tree-dash.jpg",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "移動聖誕樹",
+ "one_liner": "控制一棵聖誕樹在客廳逃跑，閃避紅線和雪橇。",
+ "how_to_play": "移動閃避，空白鍵跳，Shift 蹲下。",
+ "devices": "電腦及手機",
+ "play_time": "每局約 1 至 3 分鐘",
+ "languages": "中文",
+ "body": [
+  "《移動聖誕樹》是一款 3D 閃避遊戲。玩家控制一棵會走的聖誕樹：地上的紅線要跳過或避開，空中的紅框要蹲下，闊的紅線是雪橇只能走開。遊戲記錄存活時間和收集的禮物數量。"
+ ],
+ "tags": [
+  "3D",
+  "聖誕",
+  "閃避"
+ ],
+ "genre": "動作"
+}

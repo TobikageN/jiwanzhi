@@ -1,0 +1,28 @@
+{
+ "candidate_id": "00d53a923745",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "rain-or-shine",
+ "title_original": "雨天決行",
+ "url": "https://ykobashi.github.io/asobilab-mocks/rain-or-shine",
+ "personal": true,
+ "image": "https://ykobashi.github.io/asobilab-mocks/art/rain-or-shine-card.jpg",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "雨天決行",
+ "one_liner": "下雨放學路上，小學生以雨傘代劍認真決鬥。",
+ "how_to_play": "按畫面操作揮傘攻擊和防守。",
+ "devices": "電腦及手機",
+ "play_time": "約 5 分鐘",
+ "languages": "日文",
+ "body": [
+  "《雨天決行》是一款以小學生放學為題材的對戰遊戲。下雨天的回家路上，玩家拿雨傘當劍，與遇到的對手一路決鬥。遊戲支援手機遊玩。"
+ ],
+ "tags": [
+  "雨傘",
+  "對戰",
+  "日本"
+ ],
+ "genre": "動作"
+}

@@ -1,0 +1,27 @@
+{
+ "candidate_id": "b5d5d6c5c6b1",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "perfect-half",
+ "title_original": "Perfect Half",
+ "url": "https://kinopistudio.com/play/perfect-half",
+ "personal": true,
+ "image": "https://kinopistudio.com/perfect-half-cover.png?v=5e73439c",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "完美平分",
+ "one_liner": "一刀把物件切成兩半，越接近 50/50 分數越高。",
+ "how_to_play": "用手指或滑鼠一筆劃過物件切開。",
+ "devices": "電腦及手機",
+ "play_time": "每局約 1 至 5 分鐘",
+ "languages": "英文、中文等",
+ "body": [
+  "《Perfect Half》是 Kinopi Studio 的網頁小遊戲。玩家一筆劃過物件，把它切成兩半，兩邊越接近一半一半，評級越高。切得太不平均會失去一顆心（共三顆），連續切得好會累積連擊倍數。遊戲共有 1,000 關，部分關卡要求兩邊的配料數目相同。"
+ ],
+ "tags": [
+  "切割",
+  "手指操作"
+ ],
+ "genre": "休閒"
+}

@@ -1,0 +1,28 @@
+{
+ "candidate_id": "477d4991a05c",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "gemini-quest",
+ "title_original": "Gemini Quest",
+ "url": "https://kinopistudio.com/gemini-quest",
+ "personal": true,
+ "image": "https://kinopistudio.com/assets/reels/gemini-quest/a-wide.webp",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "雙子任務",
+ "one_liner": "立體繪本風格的解謎遊戲，網頁上可以試玩魔王關。",
+ "how_to_play": "點擊、拖曳舞台上的物件，找出過關方法。",
+ "devices": "電腦及手機",
+ "play_time": "網頁試玩約 5 分鐘",
+ "languages": "英文、中文、日文、韓文",
+ "body": [
+  "《Gemini Quest》是一款立體繪本風格的解謎遊戲。舞台上的物件都可以互動，例如把魔王 9999 點血量中的「9」撕走，或者拆下關卡招牌當橋走過去。完整遊戲為 Android 應用程式，共十章、十個魔王；網頁版重建了其中的魔王關，可以直接在瀏覽器試玩。"
+ ],
+ "tags": [
+  "立體書",
+  "解謎",
+  "試玩版"
+ ],
+ "genre": "解謎"
+}

@@ -1,0 +1,28 @@
+{
+ "candidate_id": "5b3e14832d48",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "nsysu-guard",
+ "title_original": "花果山大學模擬器",
+ "url": "https://taro7221.github.io/nsysu-guard",
+ "personal": true,
+ "image": "covers/nsysu-guard.jpg",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "花果山大學模擬器",
+ "one_liner": "在還原中山大學的校園裏做校安，開罰單、拖車、趕猴子。",
+ "how_to_play": "手機用左下搖桿走路；電腦用 WASD 走路，E 開單，R 拖吊，滑鼠左鍵發射。",
+ "devices": "電腦及手機",
+ "play_time": "約 10 至 20 分鐘",
+ "languages": "中文",
+ "body": [
+  "《花果山大學模擬器》是學生自製的 3D 遊戲，場景參考高雄中山大學校園。玩家扮演校安，檢查違規停車並開罰單或拖吊，用漆彈槍趕走搶食物的猴子；亦可以選擇扮演猴子。遊戲中還有巡邏機車、校狗和海堤釣魚。開發者註明並非學校官方作品。"
+ ],
+ "tags": [
+  "3D",
+  "校園",
+  "台灣"
+ ],
+ "genre": "模擬"
+}

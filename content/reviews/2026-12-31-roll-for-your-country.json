@@ -1,0 +1,27 @@
+{
+ "candidate_id": "c1ea452ebb21",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "roll-for-your-country",
+ "title_original": "Roll for Your Country",
+ "url": "https://kinopistudio.com/play/last-die",
+ "personal": true,
+ "image": "https://kinopistudio.com/last-die-cover.webp",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "幫國家骰骰子",
+ "one_liner": "一次擲出 30 粒骰子，為自己的國家累積分數。",
+ "how_to_play": "按住骰子搖動，再甩出去。",
+ "devices": "電腦及手機",
+ "play_time": "每日約 1 分鐘",
+ "languages": "中文、英文等",
+ "body": [
+  "《幫國家骰骰子》是一款每日擲骰遊戲。玩家握住 30 粒骰子搖動後擲出，每粒骰子按點數計分，金色骰子計三倍。每天可以擲一次，分數會加到所屬國家，國家排行每星期一重新計算。"
+ ],
+ "tags": [
+  "骰子",
+  "國家排行"
+ ],
+ "genre": "休閒"
+}

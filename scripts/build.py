@@ -44,16 +44,23 @@ def load() -> list[dict]:
     return items
 
 
+def img_src(image: str, absolute: bool = False) -> str:
+    """A cover image: a web address, or a file of ours under static/ (e.g. covers/x.jpg)."""
+    if not image or image.startswith("http"):
+        return image
+    return f"{SITE_URL}/{image}" if absolute else f"{BASE}{image}"
+
+
 def cover(r: dict) -> str:
     """Inline style for a cover: the game's image, or a gradient when it has none."""
     if r.get("image"):
-        return f"background-image:url('{e(r['image'])}')"
+        return f"background-image:url('{e(img_src(r['image']))}')"
     return "background-image:linear-gradient(135deg,#ff5d73,#6ad7ff)"
 
 
 def page(title: str, body: str, desc: str = TAGLINE, image: str = "", path: str = "") -> str:
     full = f"{title}｜{SITE}" if title != SITE else f"{SITE}｜{TAGLINE}"
-    og_img = f'<meta property="og:image" content="{e(image)}">' if image else ""
+    og_img = f'<meta property="og:image" content="{e(img_src(image, absolute=True))}">' if image else ""
     return f"""<!doctype html>
 <html lang="zh-Hant" data-base="{BASE}">
 <head>

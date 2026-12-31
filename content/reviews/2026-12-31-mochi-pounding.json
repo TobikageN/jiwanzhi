@@ -1,0 +1,27 @@
+{
+ "candidate_id": "95877ebb42a6",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "mochi-pounding",
+ "title_original": "Mochi Pounding",
+ "url": "https://kinopistudio.com/play/mochi",
+ "personal": true,
+ "image": "https://kinopistudio.com/mochi-cover.webp",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "搗麻糬",
+ "one_liner": "趁木槌落下的空檔翻動麻糬，翻得越多分越高。",
+ "how_to_play": "點擊畫面或按空白鍵翻動麻糬。",
+ "devices": "電腦及手機",
+ "play_time": "每局約 1 分鐘",
+ "languages": "英文、中文等",
+ "body": [
+  "《Mochi Pounding》是一款反應遊戲。家人揮動木槌搗麻糬，玩家要在兩下之間把麻糬翻一次，每翻一次得一分。木槌會越來越快，有時連續落下兩次，有時只是假動作；手被打中便結束。"
+ ],
+ "tags": [
+  "反應",
+  "日本"
+ ],
+ "genre": "休閒"
+}

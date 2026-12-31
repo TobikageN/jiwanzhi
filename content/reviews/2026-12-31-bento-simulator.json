@@ -1,0 +1,28 @@
+{
+ "candidate_id": "8778059b4ff1",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "bento-simulator",
+ "title_original": "おべんとうシミュレーター",
+ "url": "https://bentosimulator.kosukuma.com",
+ "personal": true,
+ "image": "https://bentosimulator.kosukuma.com/og/ja.jpg",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "便當模擬器",
+ "one_liner": "自由把食物放進便當盒，再由角色評分。",
+ "how_to_play": "把食物拖進便當盒，完成後查看評分。",
+ "devices": "電腦及手機",
+ "play_time": "每次約 3 分鐘",
+ "languages": "日文",
+ "body": [
+  "《おべんとうシミュレーター》是一款日本的便當製作遊戲。玩家自由把各種食物放進便當盒，完成後由遊戲角色「こすくまくん」評分。"
+ ],
+ "tags": [
+  "便當",
+  "料理",
+  "日本"
+ ],
+ "genre": "模擬"
+}

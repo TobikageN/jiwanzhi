@@ -1,0 +1,28 @@
+{
+ "candidate_id": "24bc140ffbc4",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "rebas-war50",
+ "title_original": "WAR 50",
+ "url": "https://event.rebas.tw/war-guess",
+ "personal": true,
+ "image": "https://event.rebas.tw/war-guess/og.jpg",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "WAR 50：中職前 50 名",
+ "one_liner": "猜出中職 WAR 值前 50 名的球員，錯三次結束。",
+ "how_to_play": "輸入球員姓名作答，可以使用提示牌。",
+ "devices": "電腦及手機",
+ "play_time": "每局約 5 至 10 分鐘",
+ "languages": "中文",
+ "body": [
+  "《WAR 50》是 Rebas 野球革命推出的棒球問答遊戲。玩家選擇 2023 至 2026 年任一年或四年總和，輸入球員姓名，猜中便公開排名和 WAR 值；排名越後分數越高，猜錯三次或全部猜中便結束。每局有三張提示牌：翻開名字中的一個字、顯示守備位置、顯示年齡。"
+ ],
+ "tags": [
+  "棒球",
+  "中職",
+  "問答"
+ ],
+ "genre": "其他"
+}

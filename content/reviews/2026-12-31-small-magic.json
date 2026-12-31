@@ -1,0 +1,28 @@
+{
+ "candidate_id": "553db038510e",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "small-magic",
+ "title_original": "Small Magic",
+ "url": "https://patch.gg/play/blendi/small-magic",
+ "personal": true,
+ "image": "https://patch.gg/api/cards/game/blendi/small-magic?v=418224847671c108",
+ "source": "手動加入",
+ "discussion": "",
+ "price": "",
+ "title_zh": "小魔法",
+ "one_liner": "使用魔法破壞場景，建築會按物理即時倒塌。",
+ "how_to_play": "按畫面提示操作角色施放魔法。",
+ "devices": "電腦",
+ "play_time": "約 5 至 15 分鐘",
+ "languages": "英文",
+ "body": [
+  "《Small Magic》是放在 patch.gg 平台的 3D 網頁遊戲。據 Threads 上的介紹，畫面以 Three.js 製作，建築物倒塌由即時物理運算處理；第一版由開發者借助 AI 工具在一天內完成，其後持續更新。"
+ ],
+ "tags": [
+  "3D",
+  "物理",
+  "AI 開發"
+ ],
+ "genre": "動作"
+}

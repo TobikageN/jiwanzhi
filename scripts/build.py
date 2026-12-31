@@ -138,8 +138,10 @@ def index(items: list[dict]) -> str:
   </div>
 </a>
 <div class="tools">{chips}<input id="q" class="search" type="search" placeholder="搜尋遊戲…" aria-label="搜尋遊戲"></div>
+<div class="listbar"><span id="count"></span><label>每頁顯示 <select id="size" aria-label="每頁顯示數量"><option>20</option><option>50</option><option>100</option></select> 個</label></div>
 <div class="grid" id="grid">{''.join(card(r) for r in items)}</div>
-<p class="empty" id="empty" style="display:none">找不到相關遊戲。</p>"""
+<p class="empty" id="empty" style="display:none">找不到相關遊戲。</p>
+<nav class="pager" id="pager" aria-label="分頁"></nav>"""
     return page(SITE, body, image=f["image"])
 
 

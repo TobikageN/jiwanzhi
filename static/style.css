@@ -100,3 +100,10 @@ img { max-width: 100%; display: block; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 24px 0 40px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
 .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+.listbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; margin: -6px 0 14px; }
+.listbar select { background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font: 14px var(--sans); cursor: pointer; }
+.pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 26px 0 10px; }
+.pager button { min-width: 38px; height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); color: var(--text); font: 500 14px var(--sans); cursor: pointer; }
+.pager button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.pager button:disabled { opacity: .35; cursor: default; }
+.pager .gap { align-self: center; color: var(--muted); padding: 0 2px; }

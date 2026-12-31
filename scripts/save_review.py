@@ -87,6 +87,8 @@ def save(path: str) -> None:
         "source": c["source"], "discussion": c.get("discussion", ""), "price": d.get("price") or c.get("price", ""),
         **{k: d[k] for k in TEXT + LISTS + ["genre"]},
     }
+    from covers import localize  # keep the cover on our own site, shrunk for phones
+    review["image"] = localize(review)
     out = ROOT / "content" / "reviews" / f"{date}-{slug}.json"
     out.write_text(json.dumps(review, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"saved {out.relative_to(ROOT)}")

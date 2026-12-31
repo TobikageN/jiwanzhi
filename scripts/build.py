@@ -88,7 +88,7 @@ def page(title: str, body: str, desc: str = TAGLINE, image: str = "", path: str 
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="{BASE}"><span class="mark">遊</span><span>{SITE}<br><small>WEBPLAYLAND</small></span></a>
-  <nav><a href="{BASE}">最新遊戲</a><a href="{BASE}about/">關於</a><a href="{BASE}feed.xml">RSS</a><a href="mailto:{CONTACT}">聯絡</a></nav>
+  <nav><a href="{BASE}">最新遊戲</a><a href="{BASE}about/">關於</a><a class="rss" href="{BASE}feed.xml">RSS</a><a href="mailto:{CONTACT}">聯絡</a></nav>
 </div></header>
 <main class="wrap">
 {body}

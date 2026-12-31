@@ -127,7 +127,6 @@ def index(items: list[dict]) -> str:
     chips = "".join(f'<button class="chip{" on" if g == "全部" else ""}" data-genre="{e(g)}">{e(g)}</button>' for g in genres)
     body = f"""<section class="hero">
   <h1>今日<em>即開即玩</em>的新遊戲</h1>
-  <p>我們每天從 itch.io、Hacker News 等地方搜羅最新上架的網頁遊戲，逐一寫成簡介。不用下載、不用安裝，手機電腦都能玩。</p>
 </section>
 <a class="feature" href="{BASE}r/{f['slug']}/">
   <div class="cover" style="{cover(f)}"></div>
@@ -150,8 +149,7 @@ def personal_note(r: dict) -> str:
     if not r.get("personal"):
         return ""
     return ("<p class=\"warn\"><b>個人網站</b>這個遊戲放在開發者自己的網站，沒有經過大型遊戲平台審核。"
-            "本站已檢查連結使用 https 加密、不在已知的惡意或詐騙網站名單上、網頁不要求密碼或信用卡資料，"
-            "但無法保證完全安全。遊玩時請勿下載任何檔案，也不要輸入密碼或個人資料。</p>")
+            "遊玩時請勿下載任何檔案，也不要輸入密碼或個人資料。</p>")
 
 
 def review_page(r: dict, items: list[dict]) -> str:
@@ -159,7 +157,6 @@ def review_page(r: dict, items: list[dict]) -> str:
     tags = " ".join(f'<span class="tag">{e(t)}</span>' for t in r.get("tags", []))
     related = [x for x in items if x["slug"] != r["slug"] and x["genre"] == r["genre"]][:3] \
         or [x for x in items if x["slug"] != r["slug"]][:3]
-    disc = f'・<a href="{e(r["discussion"])}" rel="noopener" target="_blank" style="text-decoration:underline">原討論串</a>' if r.get("discussion") else ""
     body = f"""<section class="review-head">
   <div class="cover" style="{cover(r)}"></div>
   <div>
@@ -184,8 +181,8 @@ def review_page(r: dict, items: list[dict]) -> str:
   <h2>怎樣玩</h2>
   <p>{e(r['how_to_play'])}</p>
   <p>{tags}</p>
-  <p class="note">發佈於 {r['date']}・發現自 {e(r['source'])}{disc}<br>
-  本文根據遊戲官方頁面資料整理，實際內容以遊戲本身為準。遊戲由第三方開發者提供，連結會開啟外部網站。</p>
+  <p class="note">發佈於 {r['date']}<br>
+  實際內容以遊戲本身為準。遊戲由第三方開發者提供，連結會開啟外部網站。</p>
 </div>
 <section class="related"><h2>更多遊戲</h2><div class="grid">{''.join(card(x) for x in related)}</div></section>"""
     return page(r["title_zh"], body, desc=r["one_liner"], image=r["image"], path=f"r/{r['slug']}/")
@@ -238,15 +235,9 @@ document.querySelectorAll(".copy").forEach(function (b) {{
 def about() -> str:
     body = f"""<div class="article" style="padding-top:30px">
 <h1 style="font:900 34px var(--serif)">關於{SITE}</h1>
-<p>{SITE}專門介紹「打開瀏覽器就能玩」的網頁遊戲（HTML5／Web 遊戲）。每天我們會自動搜羅 itch.io、Hacker News 等平台上剛推出或人氣急升的新遊戲，篩走非遊戲、成人內容和無法直接在瀏覽器玩的作品，再以繁體中文介紹遊戲的內容和玩法。</p>
-<h2>簡介怎樣寫？</h2>
-<p>每篇簡介只根據遊戲官方頁面的文字和圖片，客觀介紹遊戲是甚麼、怎樣玩、支援甚麼裝置和語言，不作評分或評論。好不好玩，就留給你親自試試。</p>
-<h2>遊戲從哪裏來？</h2>
-<p>大部分遊戲來自 itch.io 等大型遊戲平台。另外，我們也會收錄個人開發者放在自己網站的遊戲，例如放在 GitHub Pages 或 Cloudflare 的作品；這類遊戲會標示「個人網站」，並在每篇簡介列出架設平台。收錄前會檢查連結使用 https 加密、不在已知的惡意或詐騙網站名單上、網頁不要求密碼或信用卡資料，也不會直接下載檔案。不過個人網站沒有平台審核，遊玩時請勿下載檔案或輸入密碼。</p>
+<p>{SITE}介紹「打開瀏覽器就能玩」的網頁遊戲（HTML5／Web 遊戲），不用下載、不用安裝，手機電腦都能玩。</p>
 <h2>版權說明</h2>
 <p>遊戲版權屬各開發者所有，本站只作介紹及連結，不轉載遊戲檔案。</p>
-<h2>開發者想被介紹？</h2>
-<p>只要你的遊戲可以在瀏覽器直接玩，並在 itch.io 上架，就有機會被我們發現。</p>
 </div>"""
     return page("關於", body, path="about/")
 

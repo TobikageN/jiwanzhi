@@ -99,6 +99,7 @@ img { max-width: 100%; display: block; }
 .related h2 { font: 900 22px var(--serif); }
 
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 24px 0 40px; }
+footer .contact a { color: var(--accent); font-weight: 700; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
 .empty { color: var(--muted); padding: 40px 0; text-align: center; }
 .listbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; margin: -6px 0 14px; }

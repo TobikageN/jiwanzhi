@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 SITE = "網頁遊"
 TAGLINE = "每日精選最新網頁遊戲・打開瀏覽器就玩"
+CONTACT = "support@kagestudio.app"
 SITE_URL = os.environ.get("SITE_URL", "https://webplayland.pages.dev").rstrip("/")
 BASE = "/" + os.environ.get("BASE_PATH", "/").strip("/") + "/"
 BASE = BASE.replace("//", "/")
@@ -87,7 +88,7 @@ def page(title: str, body: str, desc: str = TAGLINE, image: str = "", path: str 
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="{BASE}"><span class="mark">遊</span><span>{SITE}<br><small>WEBPLAYLAND</small></span></a>
-  <nav><a href="{BASE}">最新遊戲</a><a href="{BASE}about/">關於</a><a href="{BASE}feed.xml">RSS</a></nav>
+  <nav><a href="{BASE}">最新遊戲</a><a href="{BASE}about/">關於</a><a href="{BASE}feed.xml">RSS</a><a href="mailto:{CONTACT}">聯絡</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -95,6 +96,7 @@ def page(title: str, body: str, desc: str = TAGLINE, image: str = "", path: str 
 <footer><div class="wrap">
   <span>© {datetime.now().year} {SITE}・{TAGLINE}</span>
   <span>遊戲版權屬各開發者所有，本站只作介紹及連結。</span>
+  <span class="contact">聯絡我們：<a href="mailto:{CONTACT}">{CONTACT}</a></span>
 </div></footer>
 <script src="{BASE}app.js" defer></script>
 </body>
@@ -240,6 +242,8 @@ def about() -> str:
     body = f"""<div class="article" style="padding-top:30px">
 <h1 style="font:900 34px var(--serif)">關於{SITE}</h1>
 <p>{SITE}介紹「打開瀏覽器就能玩」的網頁遊戲（HTML5／Web 遊戲），不用下載、不用安裝，手機電腦都能玩。</p>
+<h2>聯絡我們</h2>
+<p>有任何查詢、想推介遊戲，或者發現連結有問題，請電郵：<a href="mailto:{CONTACT}">{CONTACT}</a></p>
 <h2>版權說明</h2>
 <p>遊戲版權屬各開發者所有，本站只作介紹及連結，不轉載遊戲檔案。</p>
 </div>"""

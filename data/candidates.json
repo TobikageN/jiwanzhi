@@ -9,23 +9,38 @@
   "price": "免費",
   "hints": [],
   "created": "2026-12-29T15:16:26+00:00",
-  "score": 80.1,
+  "score": 80.6,
   "discussion": "https://news.ycombinator.com/item?id=51104864",
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
-  "id": "50f42108af80",
-  "title": "WOODCOCK CROSSING ヤマシギ横断",
-  "url": "https://momomonga.itch.io/woodcock-crossing",
+  "id": "3d35c031167a",
+  "title": "出事了！阿北 Oh No, A-Bei!",
+  "url": "https://jway0305.itch.io/ohnoabei",
   "source": "itch.io 新晉熱門",
-  "image": "https://img.itch.zone/aW1nLzM1NDIyNDQ4LnBuZw==/315x250%23c/W7SJxy.png",
-  "summary": "A woodcock sways across the road. You can't lose.／ヤマシギが道を渡るだけのゲーム",
+  "image": "https://img.itch.zone/aW1nLzM1Mzk2OTc4LnBuZw==/315x250%23c/YJ%2BTuY.png",
+  "summary": "開著小藍貨車，載瓦斯桶、活雞和流動廁所衝過台灣山路。貨掉光之前，送到！",
   "price": "免費",
   "hints": [
-   "Rhythm"
+   "Racing"
   ],
-  "created": "2026-12-30T10:50:09+00:00",
-  "score": 66.9,
+  "created": "2026-12-30T05:28:10+00:00",
+  "score": 74.8,
+  "first_seen": "2026-12-30T19:41:26.923545+00:00"
+ },
+ {
+  "id": "f3d49e33d8cf",
+  "title": "百三十人目 HYAKUSANJUNINME",
+  "url": "https://tentenboh.itch.io/hyakusanjuninme",
+  "source": "itch.io 新晉熱門",
+  "image": "https://img.itch.zone/aW1nLzM0ODk5NzA0LnBuZw==/315x250%23c/AFIULM.png",
+  "summary": "129人が成功したあと、自分の番が来る。一人称視点のけん玉ゲーム。",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2026-12-26T07:36:56+00:00",
+  "score": 73.6,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -44,6 +59,21 @@
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
+  "id": "50f42108af80",
+  "title": "WOODCOCK CROSSING ヤマシギ横断",
+  "url": "https://momomonga.itch.io/woodcock-crossing",
+  "source": "itch.io 新晉熱門",
+  "image": "https://img.itch.zone/aW1nLzM1NDIyNDQ4LnBuZw==/315x250%23c/W7SJxy.png",
+  "summary": "A woodcock sways across the road. You can't lose.／ヤマシギが道を渡るだけのゲーム",
+  "price": "免費",
+  "hints": [
+   "Rhythm"
+  ],
+  "created": "2026-12-30T10:50:09+00:00",
+  "score": 66.8,
+  "first_seen": "2026-12-30T19:41:26.923545+00:00"
+ },
+ {
   "id": "7df6060bc884",
   "title": "FALL LINE — Downhill Time Trial",
   "url": "https://sabatop.itch.io/fall-line",
@@ -55,7 +85,7 @@
    "Sports"
   ],
   "created": "2026-12-30T11:18:34+00:00",
-  "score": 66.9,
+  "score": 66.8,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -68,7 +98,7 @@
   "price": "免費",
   "hints": [],
   "created": "2026-12-30T08:23:31+00:00",
-  "score": 66.9,
+  "score": 66.8,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -87,21 +117,6 @@
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
-  "id": "3d35c031167a",
-  "title": "出事了！阿北 Oh No, A-Bei!",
-  "url": "https://jway0305.itch.io/ohnoabei",
-  "source": "itch.io 新晉熱門",
-  "image": "https://img.itch.zone/aW1nLzM1Mzk2OTc4LnBuZw==/315x250%23c/YJ%2BTuY.png",
-  "summary": "開著小藍貨車，載瓦斯桶、活雞和流動廁所衝過台灣山路。貨掉光之前，送到！",
-  "price": "免費",
-  "hints": [
-   "Racing"
-  ],
-  "created": "2026-12-30T05:28:10+00:00",
-  "score": 66.8,
-  "first_seen": "2026-12-30T19:41:26.923545+00:00"
- },
- {
   "id": "93708e128156",
   "title": "ショベル職人 (Shovel Shokunin)",
   "url": "https://tad-mmlogo.itch.io/shovel-shokunin",
@@ -113,7 +128,7 @@
    "Simulation"
   ],
   "created": "2026-12-30T03:28:34+00:00",
-  "score": 66.8,
+  "score": 66.7,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -128,7 +143,7 @@
    "Simulation"
   ],
   "created": "2026-12-30T03:06:58+00:00",
-  "score": 66.8,
+  "score": 66.7,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -141,7 +156,7 @@
   "price": "免費",
   "hints": [],
   "created": "2026-12-30T03:09:46+00:00",
-  "score": 66.8,
+  "score": 66.7,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -169,7 +184,7 @@
    "Racing"
   ],
   "created": "2026-12-29T17:02:02+00:00",
-  "score": 66.7,
+  "score": 66.6,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -184,34 +199,6 @@
    "Android"
   ],
   "created": "2026-12-29T15:43:53+00:00",
-  "score": 66.7,
-  "first_seen": "2026-12-30T19:41:26.923545+00:00"
- },
- {
-  "id": "2a7c45e800ba",
-  "title": "MARNI",
-  "url": "https://wawawawawawawan.itch.io/marni",
-  "source": "itch.io 新晉熱門",
-  "image": "https://img.itch.zone/aW1nLzM1Mjc0NDE5LmpwZw==/315x250%23c/z8oMrX.jpg",
-  "summary": "Prekuel dari ORDERAN MALAM",
-  "price": "免費",
-  "hints": [
-   "Visual Novel"
-  ],
-  "created": "2026-12-29T07:59:47+00:00",
-  "score": 66.6,
-  "first_seen": "2026-12-30T19:41:26.923545+00:00"
- },
- {
-  "id": "8ff475329a0d",
-  "title": "UNPLUG",
-  "url": "https://arba-dev.itch.io/unplug",
-  "source": "itch.io 新晉熱門",
-  "image": "https://img.itch.zone/aW1nLzM1Mjg5NjE1LnBuZw==/315x250%23c/tgtdc8.png",
-  "summary": "Pull 100 million cables, automate the chaos, and watch the CEO lose patience in this first-person incremental game.",
-  "price": "免費",
-  "hints": [],
-  "created": "2026-12-29T11:22:26+00:00",
   "score": 66.6,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
@@ -231,6 +218,34 @@
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
+  "id": "2a7c45e800ba",
+  "title": "MARNI",
+  "url": "https://wawawawawawawan.itch.io/marni",
+  "source": "itch.io 新晉熱門",
+  "image": "https://img.itch.zone/aW1nLzM1Mjc0NDE5LmpwZw==/315x250%23c/z8oMrX.jpg",
+  "summary": "Prekuel dari ORDERAN MALAM",
+  "price": "免費",
+  "hints": [
+   "Visual Novel"
+  ],
+  "created": "2026-12-29T07:59:47+00:00",
+  "score": 66.5,
+  "first_seen": "2026-12-30T19:41:26.923545+00:00"
+ },
+ {
+  "id": "8ff475329a0d",
+  "title": "UNPLUG",
+  "url": "https://arba-dev.itch.io/unplug",
+  "source": "itch.io 新晉熱門",
+  "image": "https://img.itch.zone/aW1nLzM1Mjg5NjE1LnBuZw==/315x250%23c/tgtdc8.png",
+  "summary": "Pull 100 million cables, automate the chaos, and watch the CEO lose patience in this first-person incremental game.",
+  "price": "免費",
+  "hints": [],
+  "created": "2026-12-29T11:22:26+00:00",
+  "score": 66.5,
+  "first_seen": "2026-12-30T19:41:26.923545+00:00"
+ },
+ {
   "id": "174fabb10bb7",
   "title": "CRACK!",
   "url": "https://camjak.itch.io/crack",
@@ -242,7 +257,7 @@
    "Simulation"
   ],
   "created": "2026-12-29T09:55:47+00:00",
-  "score": 66.6,
+  "score": 66.5,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -302,7 +317,7 @@
    "Action"
   ],
   "created": "2026-12-28T00:31:30+00:00",
-  "score": 66.2,
+  "score": 66.1,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -311,7 +326,7 @@
   "url": "https://xerneal.itch.io/still-hungry",
   "source": "itch.io 新晉熱門",
   "image": "https://img.itch.zone/aW1nLzM1MDkzNzMxLmdpZg==/original/qADXHu.gif",
-  "summary": "Feed the thing in the well all night, or it climbs out.",
+  "summary": "Feed it all night, or it climbs out.",
   "price": "免費",
   "hints": [
    "Simulation",
@@ -363,22 +378,7 @@
    "Simulation"
   ],
   "created": "2026-12-26T18:46:43+00:00",
-  "score": 65.8,
-  "first_seen": "2026-12-30T19:41:26.923545+00:00"
- },
- {
-  "id": "f3d49e33d8cf",
-  "title": "百三十人目 HYAKUSANJUNINME",
-  "url": "https://tentenboh.itch.io/hyakusanjuninme",
-  "source": "itch.io 新晉熱門",
-  "image": "https://img.itch.zone/aW1nLzM0ODk5NzA0LnBuZw==/315x250%23c/AFIULM.png",
-  "summary": "129人が成功したあと、自分の番が来る。一人称視点のけん玉ゲーム。",
-  "price": "免費",
-  "hints": [
-   "Action"
-  ],
-  "created": "2026-12-26T07:36:56+00:00",
-  "score": 65.6,
+  "score": 65.7,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -393,7 +393,7 @@
    "Strategy"
   ],
   "created": "2026-12-25T18:55:55+00:00",
-  "score": 65.5,
+  "score": 65.4,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -408,7 +408,7 @@
    "Educational"
   ],
   "created": "2026-12-24T16:14:06+00:00",
-  "score": 65.2,
+  "score": 65.1,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -423,7 +423,7 @@
    "Simulation"
   ],
   "created": "2026-11-27T19:01:44+00:00",
-  "score": 57.1,
+  "score": 57.0,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -438,7 +438,7 @@
    "Simulation"
   ],
   "created": "2026-11-07T11:40:29+00:00",
-  "score": 51.0,
+  "score": 50.9,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
@@ -451,7 +451,7 @@
   "price": "免費",
   "hints": [],
   "created": "2026-12-25T11:34:31+00:00",
-  "score": 46.8,
+  "score": 46.6,
   "discussion": "https://news.ycombinator.com/item?id=51048456",
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
@@ -465,7 +465,7 @@
   "price": "免費",
   "hints": [],
   "created": "2026-12-26T14:18:15+00:00",
-  "score": 37.9,
+  "score": 37.8,
   "discussion": "https://news.ycombinator.com/item?id=51061284",
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
@@ -479,7 +479,7 @@
   "price": "免費",
   "hints": [],
   "created": "2026-12-30T07:42:03+00:00",
-  "score": 36.7,
+  "score": 36.5,
   "discussion": "https://news.ycombinator.com/item?id=51115721",
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
@@ -493,9 +493,22 @@
   "price": "免費",
   "hints": [],
   "created": "2026-12-26T18:58:43+00:00",
-  "score": 35.1,
+  "score": 34.9,
   "discussion": "https://news.ycombinator.com/item?id=51065080",
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
+ },
+ {
+  "id": "3c7b73c4862b",
+  "title": "十息成军 Ten-Second Army",
+  "url": "https://talant858.itch.io/ten-second-army",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2NDAzLnBuZw==/315x250%23c/8Mmpo8.png",
+  "summary": "You live ten seconds. Ten of you are an army.",
+  "price": "免費",
+  "hints": [],
+  "created": "2026-12-30T13:04:30+00:00",
+  "score": 34.9,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
  },
  {
   "id": "1658a48af2b5",
@@ -507,7 +520,7 @@
   "price": "免費",
   "hints": [],
   "created": "2026-12-28T20:50:47+00:00",
-  "score": 34.5,
+  "score": 34.4,
   "discussion": "https://news.ycombinator.com/item?id=51094059",
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
@@ -521,7 +534,7 @@
   "price": "免費",
   "hints": [],
   "created": "2026-12-27T13:43:09+00:00",
-  "score": 33.1,
+  "score": 32.9,
   "discussion": "https://news.ycombinator.com/item?id=51073713",
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
@@ -535,7 +548,7 @@
   "price": "免費",
   "hints": [],
   "created": "2026-12-24T11:54:08+00:00",
-  "score": 30.5,
+  "score": 30.3,
   "discussion": "https://news.ycombinator.com/item?id=51036342",
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
@@ -948,6 +961,418 @@
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
  },
  {
+  "id": "6c5f9175a965",
+  "title": "TALISMAN: ASHES OF JOSEON",
+  "url": "https://gingko-assets.itch.io/talisman-ashes-of-joseon",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA1MjM0LmdpZg==/original/wPQB4k.gif",
+  "summary": "A Joseon exorcism ARPG — parry ghosts with a talisman.",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2026-12-30T23:55:56+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "e35136dd6040",
+  "title": "Ten Second Slash",
+  "url": "https://zjlxwch.itch.io/ten-second-slash",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA3MDQ1LnBuZw==/315x250%23c/D4ZqAp.png",
+  "summary": "You have 10 seconds. Slice clocks to win back time before it runs out.",
+  "price": "免費",
+  "hints": [],
+  "created": "2026-12-31T00:10:50+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "cf163e600f80",
+  "title": "Tenseline",
+  "url": "https://vyonizr.itch.io/tenseline",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA3MDM3LnBuZw==/315x250%23c/aMratl.png",
+  "summary": "Simultaneous-turn tactical tug-of-war against an adaptive AI opponent. Divide one stream of troops across six nodes.",
+  "price": "免費",
+  "hints": [
+   "Strategy"
+  ],
+  "created": "2026-12-30T23:53:27+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "e1fae69553ba",
+  "title": "Resolution Autopsy: 2027",
+  "url": "https://pimplesquishery.itch.io/resolution-autopsy-2027",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2OTg4LnBuZw==/315x250%23c/3pKJtS.png",
+  "summary": "Pick a 2027 resolution and face five funny exhibits. A cartoon case file predicts when your goal gives up.",
+  "price": "免費",
+  "hints": [
+   "Other"
+  ],
+  "created": "2026-12-31T00:11:35+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "e24a09ef968f",
+  "title": "Just A Button",
+  "url": "https://crexp1.itch.io/just-a-button",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2NzU2LnBuZw==/315x250%23c/PjYgA9.png",
+  "summary": "At first there is only a gray button. You have to unlock the rest of the game.",
+  "price": "免費",
+  "hints": [
+   "Simulation"
+  ],
+  "created": "2026-12-31T00:09:38+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "170e5f412593",
+  "title": "The Pillar Warden — 3D Souls-Like Boss Arena",
+  "url": "https://gingko-assets.itch.io/souls-arena",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTAzNzM3LmdpZg==/original/9pWcH1.gif",
+  "summary": "One room, six oath pillars, one boss who will not stay standing. A 3D souls-like boss arena in your browser.",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2026-12-30T23:40:39+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "a835f5cd4497",
+  "title": "Snake",
+  "url": "https://bearcourt.itch.io/snake",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2ODQyLnBuZw==/315x250%23c/q9uYHf.png",
+  "summary": "A classic grid snake game",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2026-12-31T00:10:22+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "f611a92e9712",
+  "title": "The Pimple Squishery",
+  "url": "https://pimplesquishery.itch.io/the-pimple-squishery",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2ODE4LnBuZw==/315x250%23c/S1Nuiy.png",
+  "summary": "A free cartoon pop-and-squeeze game. Use the right tools on silly cartoon patients and finish the shift.",
+  "price": "免費",
+  "hints": [
+   "Simulation"
+  ],
+  "created": "2026-12-31T00:09:24+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "8a9aa27d5022",
+  "title": "Coloriage Camions",
+  "url": "https://byzayev.itch.io/coloriage-camions",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA3MDcwLnBuZw==/315x250%23c/CiJvT7.png",
+  "summary": "Colorie 20 camions anciens américains et européens, de profil et en vue 3/4 !",
+  "price": "免費",
+  "hints": [
+   "Educational"
+  ],
+  "created": "2026-12-31T00:04:51+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "5e304b61de1e",
+  "title": "Circle the Date",
+  "url": "https://e-song.itch.io/circle-the-date",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2ODM2LnBuZw==/315x250%23c/snevDj.png",
+  "summary": "Flip the desk calendar, find the date, circle it in red — in 10 seconds.",
+  "price": "免費",
+  "hints": [],
+  "created": "2026-12-31T00:09:50+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "0f9f3aa1e9f2",
+  "title": "Party Crashers",
+  "url": "https://inquisitor718.itch.io/party-crashers",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTAzNDI1LnBuZw==/315x250%23c/fpeVlN.png",
+  "summary": "Puke Duke wasn't invited. Spin, launch and hurl your way through every party in school.",
+  "price": "免費",
+  "hints": [
+   "Other"
+  ],
+  "created": "2026-12-30T23:36:06+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "03b6a3cc4389",
+  "title": "felicitacion 2027",
+  "url": "https://gardumusic.itch.io/felicitacion-2027",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2MjkzLnBuZw==/315x250%23c/cGlW8R.png",
+  "summary": "",
+  "price": "免費",
+  "hints": [],
+  "created": "2026-12-31T00:00:39+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "2664aa69b9b7",
+  "title": "Word Pop",
+  "url": "https://pimplesquishery.itch.io/word-pop",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2NzA1LnBuZw==/315x250%23c/ALSgF6.png",
+  "summary": "A free daily word game. Guess the hidden 4, 5 or 6 letter word in six tries, then keep playing unlimited rounds.",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2026-12-31T00:07:47+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "cd8cff4951dc",
+  "title": "No Second Trip",
+  "url": "https://trendx-games.itch.io/no-second-trip",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2NDc3LnBuZw==/315x250%23c/HoEaMj.png",
+  "summary": "Twelve groceries, two arms, one walk to the kitchen.",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2026-12-31T00:06:09+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "b7789c130d04",
+  "title": "Wizi: Three Little Tricks",
+  "url": "https://julianbreznik.itch.io/wizi-three-little-tricks",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2NjA0LnBuZw==/315x250%23c/oe5%2BRF.png",
+  "summary": "Two cards in your hand. One lead that works. Solve three face-up trick-taking puzzles in your browser.",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2026-12-31T00:07:26+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "407dce17cea3",
+  "title": "Jumping to the sky",
+  "url": "https://abdelrhman-boda.itch.io/jumping-to-the-sky",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NDk5OTA4LmpwZw==/315x250%23c/kKEDzV.jpg",
+  "summary": "Jump as high as you can, reach new heights, and beat your high score in this fast-paced arcade jumper!",
+  "price": "免費",
+  "hints": [],
+  "created": "2026-12-30T23:42:09+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "3f59690f3787",
+  "title": "Keyboard Warrior",
+  "url": "https://merserch.itch.io/keyboard-warrior",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NDk4NTM5LnBuZw==/315x250%23c/JvElo2.png",
+  "summary": "Save your keyboard from the hungry little guys!",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2026-12-30T23:02:29+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "005e5c87876c",
+  "title": "Guerra de Quintal: Backyard War (demo)",
+  "url": "https://spritekitchen.itch.io/guerra-de-quintal-demo",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2MTM0LnBuZw==/315x250%23c/ZuOqMp.png",
+  "summary": "Turn-based backyard tactics: three kids, a pot for a helmet and a war over a ball.",
+  "price": "免費",
+  "hints": [
+   "Strategy"
+  ],
+  "created": "2026-12-30T22:43:27+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "52f705d50d75",
+  "title": "MIAMI '83: THE LONG RUN",
+  "url": "https://deathbymustard.itch.io/miami-83",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA1NDc1LnBuZw==/315x250%23c/Ws6odK.png",
+  "summary": "1980s Pole Position arcade racing meets linked GTA-style Miami underworld episodes.",
+  "price": "免費",
+  "hints": [
+   "Racing"
+  ],
+  "created": "2026-12-30T23:55:59+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "d759e3c51170",
+  "title": "Tornado Says Sorry",
+  "url": "https://oopsard.itch.io/tornado-says-sorry",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2MjUwLnBuZw==/315x250%23c/wSjnfZ.png",
+  "summary": "You sneezed a whole town away. Merge the toys and put everything back!",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2026-12-31T00:03:19+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "8f153818d534",
+  "title": "Slipway Bay",
+  "url": "https://chakhansanae.itch.io/slipway-bay",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2MTEyLnBuZw==/315x250%23c/IA0Bi3.png",
+  "summary": "A crowded marina, a tiny speedboat and one way out. Slide the fleet aside and find the shortest route to open water.",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2026-12-31T00:01:28+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "831d79a290c2",
+  "title": "Ten Second Bloom",
+  "url": "https://shiki8505-web.itch.io/ten-second-bloom",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2MDk2LmdpZg==/original/O69YFL.gif",
+  "summary": "Guide a moth around a ten-second clock. Catch a flower on each tick and watch your lap bloom.",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2026-12-30T22:35:42+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "1e68c417d70f",
+  "title": "Sleepy Toys",
+  "url": "https://oopsard.itch.io/sleepy-toys",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2MjAwLnBuZw==/315x250%23c/%2F3wBfu.png",
+  "summary": "3D color by number. Color the toys in and they wake up!",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2026-12-31T00:02:37+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "43f15b53321c",
+  "title": "Orbit Mine",
+  "url": "https://knamuuu.itch.io/orbit-mine",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2MTAyLnBuZw==/315x250%23c/sFAEd9.png",
+  "summary": "Tap a planet, build an orbital mining fleet and rebirth across infinite sectors.",
+  "price": "免費",
+  "hints": [
+   "Simulation"
+  ],
+  "created": "2026-12-30T23:58:12+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "2b409ce013af",
+  "title": "Lighthouse for Monsters",
+  "url": "https://express-o.itch.io/lighthouse-for-monsters",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA0NzE2LnBuZw==/315x250%23c/GxjHb1.png",
+  "summary": "Guide ships home, put monsters to bed, and watch out for the ships that are lying.",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2026-12-30T23:32:25+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "40f2fe048f73",
+  "title": "The Magpie Express",
+  "url": "https://signalboxpuzzles.itch.io/magpie-express",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA1MjY1LnBuZw==/315x250%23c/daF38V.png",
+  "summary": "Track every suspect through a night train, stop by stop, and name the thief. 12 free logic cases.",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2026-12-30T23:53:07+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "e4b609b213c8",
+  "title": "Brasa · Guardianes del Bosque",
+  "url": "https://egindiegames.itch.io/ttulo-brasa-guardianes-del-bosque",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2MTE0LmpwZw==/315x250%23c/smF%2BHd.jpg",
+  "summary": "Defiende el bosque, mejora tus torres y sobrevive a oleadas de enemigos.",
+  "price": "免費",
+  "hints": [
+   "Strategy"
+  ],
+  "created": "2026-12-30T23:01:47+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "0ca14169b0fc",
+  "title": "Litter the Box (Demo)",
+  "url": "https://rubensstahl.itch.io/litter-the-box-demo",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NDkyNTY3LmpwZw==/315x250%23c/BrLs96.jpg",
+  "summary": "You are a cat astronaut. Clean an entire planet of sand, one grain at a time.",
+  "price": "免費",
+  "hints": [
+   "Simulation"
+  ],
+  "created": "2026-12-30T21:11:20+00:00",
+  "score": 27.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
   "id": "0eac8c113a6a",
   "title": "Ebbe",
   "url": "https://superartifical.itch.io/ebbe",
@@ -977,6 +1402,21 @@
   "created": "2026-12-30T11:55:55+00:00",
   "score": 26.9,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
+ },
+ {
+  "id": "d6113da69df1",
+  "title": "Nine Tails",
+  "url": "https://ashesgames.itch.io/nine-tails",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NDcyNzAzLnBuZw==/315x250%23c/JFKWBS.png",
+  "summary": "One-button kitsune arcade: leap between lanterns and collect tails.",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2026-12-30T18:46:59+00:00",
+  "score": 26.9,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
  },
  {
   "id": "e0c64b5d42f6",
@@ -1040,5 +1480,36 @@
   "created": "2026-12-30T18:12:12+00:00",
   "score": 15.0,
   "first_seen": "2026-12-30T19:41:26.923545+00:00"
+ },
+ {
+  "id": "0be463496021",
+  "title": "Kaplumps",
+  "url": "https://secondhand-physics.itch.io/kaplumps",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA1NTEzLmdpZg==/original/%2B0eZy3.gif",
+  "summary": "Turn it till its shadow fits, then drop it. Free, right here.",
+  "price": "$2.49",
+  "hints": [
+   "Puzzle",
+   "Windows"
+  ],
+  "created": "2026-12-30T23:55:07+00:00",
+  "score": 15.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
+ },
+ {
+  "id": "002ac1d4ea75",
+  "title": "Snow Rider",
+  "url": "https://halidmusliu123.itch.io/snow-rider",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NTA2MDQwLmpwZWc=/315x250%23c/bEAIgL.jpeg",
+  "summary": "SnowRider",
+  "price": "$1.00",
+  "hints": [
+   "Racing"
+  ],
+  "created": "2026-12-30T23:56:12+00:00",
+  "score": 15.0,
+  "first_seen": "2026-12-31T00:15:08.751822+00:00"
  }
 ]

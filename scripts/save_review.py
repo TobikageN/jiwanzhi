@@ -59,11 +59,18 @@ def save(path: str) -> None:
         errors.append("score: needs a number 1-10")
     if re.search(r"[视频质软网络这们说为时会对发现题门关开长东车马鸟游戏戏]", json.dumps(d, ensure_ascii=False)):
         errors.append("text contains Simplified Chinese characters; use Traditional Chinese")
+    today = datetime.now().strftime("%Y-%m-%d")
+    date = d.get("date") or today
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(date)):
+        errors.append("date: use YYYY-MM-DD")
+    elif date > today:
+        errors.append("date: cannot be in the future")
+    elif c and c.get("created") and date < c["created"][:10]:
+        errors.append(f"date: cannot be before the game came out ({c['created'][:10]})")
     if errors:
         sys.exit("NOT SAVED:\n- " + "\n- ".join(errors))
 
     slug = re.sub(r"[^a-z0-9-]+", "-", str(d.get("slug", "")).lower()).strip("-") or c["id"]
-    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     review = {
         "candidate_id": c["id"], "status": "published", "date": date, "slug": slug,
         "title_original": c["title"], "url": c["url"], "image": d.get("image") or c.get("image", ""),

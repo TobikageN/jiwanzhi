@@ -1,0 +1,42 @@
+{
+ "candidate_id": "d8d303588f6c",
+ "status": "published",
+ "date": "2026-11-10",
+ "slug": "farther-stars-idle",
+ "title_original": "Farther Stars Idle",
+ "url": "https://sainguinpixels.itch.io/farther-stars-idle",
+ "image": "https://img.itch.zone/aW1nLzMzMDQ3MjE2LnBuZw==/315x250%23c/7YYf3K.png",
+ "source": "itch.io 新晉熱門",
+ "discussion": "",
+ "price": "免費",
+ "title_zh": "遙遠星辰放置記",
+ "one_liner": "放置型技能修練遊戲，舞台搬到太空。",
+ "how_to_play": "選擇技能讓角色自動修練、收集資源和升級。記得定期用匯出功能備份存檔，匯入時把檔案拖進開始選單。",
+ "best_for": "喜歡放置遊戲、願意陪開發者一起成長的玩家。",
+ "devices": "電腦",
+ "play_time": "放置型，每次數分鐘",
+ "languages": "英文",
+ "body": [
+  "《Farther Stars Idle》是一款放置型的「技能修練」遊戲（idle skiller），背景設定在太空。從標籤看來，玩法以資源管理和技能升級為主，配上輕鬆的像素畫風和音樂。",
+  "遊戲目前處於 alpha 階段並持續開發，開發者坦言會有錯誤、頻繁改動和進度重設，但亦歡迎玩家提意見影響開發方向。開發記錄顯示過去一個月更新相當頻密。",
+  "要注意 itch.io 不會長時間保留存檔，開發者建議經常用匯出功能備份。另一個加分位：頁面標明沒有使用生成式 AI，美術、文字和程式全由開發者一手包辦。"
+ ],
+ "pros": [
+  "太空題材的放置修練遊戲不多",
+  "像素美術全人手製作",
+  "更新頻密，開發者重視意見"
+ ],
+ "cons": [
+  "alpha 階段，進度可能被重設",
+  "要自己定期備份存檔"
+ ],
+ "tags": [
+  "放置",
+  "太空",
+  "像素",
+  "技能"
+ ],
+ "genre": "角色扮演",
+ "verdict": "普通",
+ "score": 6.9
+}

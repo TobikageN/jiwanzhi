@@ -1,0 +1,42 @@
+{
+ "candidate_id": "463b106160c9",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "immortal-rex-chess",
+ "title_original": "Immortal Chess",
+ "url": "https://trexgamestudio.com/games/immortal-rex-chess",
+ "image": "",
+ "source": "Hacker News",
+ "discussion": "https://news.ycombinator.com/item?id=51115721",
+ "price": "免費",
+ "title_zh": "不死暴龍國際象棋",
+ "one_liner": "棋盤中間有兩隻殺不死的暴龍，每四步就向國王逼近一格。",
+ "how_to_play": "以白棋對電腦，按照一般國際象棋規則走棋，同時留意暴龍每四步逼近一次的路線。",
+ "best_for": "識下國際象棋、想試試新玩法的玩家。",
+ "devices": "手機及電腦",
+ "play_time": "每局約 10 分鐘",
+ "languages": "英文",
+ "body": [
+  "《Immortal Rex Chess》是國際象棋的變體。所有棋子照正常規則移動，你執白棋對電腦，但棋盤中央站著兩隻暴龍：黑暴龍在 e5，白暴龍在 e4，沒有人可以移動牠們。",
+  "電腦每走四步，兩隻暴龍就各自向牠們追捕的國王行一格。暴龍不能被吃，棋子不能走到牠身上或越過牠，牠踩到的格子上不論甚麼顏色的棋子都會被消滅。暴龍踩中國王，那一方就輸；將死對手依然可以贏。",
+  "據介紹，國王如果一直留在原位，大約十六步後就會被吃掉，所以每局都是一場競賽：搶先將死電腦，或者替國王騰出空間逃走。遊戲還設有每月賽季排行榜。"
+ ],
+ "pros": [
+  "規則簡單卻徹底改變下棋策略",
+  "每局都有時間壓力，節奏緊湊",
+  "有每月賽季排行榜"
+ ],
+ "cons": [
+  "需要懂國際象棋基本規則",
+  "只能對電腦"
+ ],
+ "tags": [
+  "國際象棋",
+  "變體",
+  "暴龍",
+  "對戰電腦"
+ ],
+ "genre": "策略",
+ "verdict": "值得一試",
+ "score": 7.4
+}

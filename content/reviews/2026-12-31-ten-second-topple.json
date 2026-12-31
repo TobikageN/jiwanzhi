@@ -1,0 +1,41 @@
+{
+ "candidate_id": "f5b292005bc0",
+ "status": "published",
+ "date": "2026-12-31",
+ "slug": "ten-second-topple",
+ "title_original": "Ten Second Topple",
+ "url": "https://papajams.itch.io/ten-second-topple",
+ "image": "https://img.itch.zone/aW1nLzM1NDc3MTMxLnBuZw==/315x250%23c/DViuTG.png",
+ "source": "itch.io 最新",
+ "discussion": "",
+ "price": "免費",
+ "title_zh": "十秒推倒",
+ "one_liner": "拉下大鐵球放手一次，十秒內看物理把城堡拆成怎樣。",
+ "how_to_play": "拖動鐵球向下拉，放手讓它撞向城堡。手機直向單手就可以玩。",
+ "best_for": "想在等車、排隊時玩一兩局的人。",
+ "devices": "手機（直向）及電腦",
+ "play_time": "每局 10 秒",
+ "languages": "英文",
+ "body": [
+  "《Ten Second Topple》是一款為觸控而設的小型物理破壞遊戲。把拆樓鐵球拉下來，只放手一次，然後交給物理引擎決定結果。每次嘗試剛好十秒。",
+  "撞爛方塊得分，把皇冠跌到草地再加 25 分，分數到 25、60 和 100 分別拿到一至三粒星。真正的謎題是連鎖反應：打中有標記的支柱或滾動的木桶，一擊就可能引發整座城堡倒塌。",
+  "有三座不同的城堡：裝滿東西的城門、木桶骨牌堡壘和懸空的皇冠塔，重新開始會輪流出現。結算卡會列出破壞分、皇冠分、最佳連鎖，還有一句下次的小提示。"
+ ],
+ "pros": [
+  "一隻手指就能玩，十秒一局",
+  "物理連鎖反應很有滿足感",
+  "結算提示幫助改進"
+ ],
+ "cons": [
+  "只有三座城堡，內容較少"
+ ],
+ "tags": [
+  "物理",
+  "破壞",
+  "單手",
+  "連鎖反應"
+ ],
+ "genre": "休閒",
+ "verdict": "值得一試",
+ "score": 7.2
+}

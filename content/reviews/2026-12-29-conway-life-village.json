@@ -1,0 +1,41 @@
+{
+ "candidate_id": "1658a48af2b5",
+ "status": "published",
+ "date": "2026-12-29",
+ "slug": "conway-life-village",
+ "title_original": "Conway's Game of Life as a small village",
+ "url": "https://maratmingazov.github.io/conway-village",
+ "image": "",
+ "source": "Hacker News",
+ "discussion": "https://news.ycombinator.com/item?id=51094059",
+ "price": "免費",
+ "title_zh": "生命遊戲小村莊",
+ "one_liner": "把康威生命遊戲變成一座會自己生活的小島。",
+ "how_to_play": "按 Pause 暫停，在空地上點擊種下形狀，再按 Resume 繼續，觀察小島如何變化。可以截圖或用連結分享你的小島。",
+ "best_for": "喜歡沙盒、數學趣味和療癒小品的玩家。",
+ "devices": "手機及電腦",
+ "play_time": "隨意，數分鐘起",
+ "languages": "英文",
+ "body": [
+  "《Life: Village》把著名的康威「生命遊戲」變成一座安靜的小島。每一格土地不是有生命就是空置，每隔幾秒小島就會按三條簡單規則變化：鄰近剛好有 3 個生命，空地就會長出東西；有 2 至 3 個鄰居的生命會繼續存活；其他的則會凋零。",
+  "玩法是按暫停，在空地上種一個形狀，再按繼續，看看會發生甚麼事。頁面提示：四個排在一起，等等看誰搬進來；三個排成一行，有東西會開始轉動；六個圍成一圈，中間會出現些甚麼。",
+  "有些形狀藏有驚喜，鼓勵玩家自己發掘。這更像一個療癒的數碼盆景，喜歡沙盒和數學趣味的人會覺得很有意思，也可以把自己的小島分享出去。"
+ ],
+ "pros": [
+  "把數學概念變得可愛易懂",
+  "療癒、沒有壓力",
+  "藏有可發掘的驚喜形狀"
+ ],
+ "cons": [
+  "沒有明確目標，不適合想要挑戰的人"
+ ],
+ "tags": [
+  "生命遊戲",
+  "沙盒",
+  "療癒",
+  "像素島嶼"
+ ],
+ "genre": "休閒",
+ "verdict": "值得一試",
+ "score": 7.0
+}

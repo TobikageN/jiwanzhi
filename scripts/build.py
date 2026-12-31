@@ -35,6 +35,13 @@ def load() -> list[dict]:
     return items
 
 
+def cover(r: dict) -> str:
+    """Inline style for a cover: the game's image, or a gradient when it has none."""
+    if r.get("image"):
+        return f"background-image:url('{e(r['image'])}')"
+    return "background-image:linear-gradient(135deg,#ff5d73,#6ad7ff)"
+
+
 def vclass(v: str) -> str:
     return {"強烈推介": "", "值得一試": "v2"}.get(v, "v3")
 
@@ -87,7 +94,7 @@ def demo_badge(r: dict) -> str:
 def card(r: dict) -> str:
     text = " ".join([r["title_zh"], r["title_original"], r["one_liner"], " ".join(r.get("tags", []))]).lower()
     return f"""<a class="card" href="{BASE}r/{r['slug']}/" data-genre="{e(r['genre'])}" data-text="{e(text)}">
-  <div class="cover" style="background-image:url('{e(r['image'])}')"><span class="score">{r['score']:.1f}</span></div>
+  <div class="cover" style="{cover(r)}"><span class="score">{r['score']:.1f}</span></div>
   <div class="body">
     <h3>{e(r['title_zh'])}</h3>
     <p>{e(r['one_liner'])}</p>
@@ -107,7 +114,7 @@ def index(items: list[dict]) -> str:
   <p>我們每天從 itch.io、Hacker News 等地方搜羅最新上架的網頁遊戲，挑出值得玩的寫成評測。不用下載、不用安裝，手機電腦都能玩。</p>
 </section>
 <a class="feature" href="{BASE}r/{f['slug']}/">
-  <div class="cover" style="background-image:url('{e(f['image'])}')"></div>
+  <div class="cover" style="{cover(f)}"></div>
   <div class="body">
     <span class="verdict {vclass(f['verdict'])}">今日焦點・{e(f['verdict'])}</span> {demo_badge(f)}
     <h2>{e(f['title_zh'])}</h2>
@@ -131,7 +138,7 @@ def review_page(r: dict, items: list[dict]) -> str:
         or [x for x in items if x["slug"] != r["slug"]][:3]
     disc = f'・<a href="{e(r["discussion"])}" rel="noopener" target="_blank" style="text-decoration:underline">原討論串</a>' if r.get("discussion") else ""
     body = f"""<section class="review-head">
-  <div class="cover" style="background-image:url('{e(r['image'])}')"></div>
+  <div class="cover" style="{cover(r)}"></div>
   <div>
     <span class="verdict {vclass(r['verdict'])}">{e(r['verdict'])}</span> <span class="tag">{e(r['genre'])}</span> {demo_badge(r)}
     <h1>{e(r['title_zh'])}</h1>

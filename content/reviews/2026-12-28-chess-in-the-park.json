@@ -1,0 +1,41 @@
+{
+ "candidate_id": "4fd67e2ac82c",
+ "status": "published",
+ "date": "2026-12-28",
+ "slug": "chess-in-the-park",
+ "title_original": "A fun chess game I made for my kid",
+ "url": "https://chess-in-the-park.crisp-rain-5916.chatgpt.site",
+ "image": "",
+ "source": "Hacker News",
+ "discussion": "https://news.ycombinator.com/item?id=51073713",
+ "price": "免費",
+ "title_zh": "公園裡的國際象棋",
+ "one_liner": "一位爸爸為小朋友製作的公園風國際象棋。",
+ "how_to_play": "按「New Game」開新局，以白棋開始走棋，可以用「Undo」悔棋。先試「Park Tour」的 5 個關卡。",
+ "best_for": "想和小朋友一起學國際象棋的家長，以及初學者。",
+ "devices": "手機及電腦",
+ "play_time": "每局約 6 分鐘",
+ "languages": "英文",
+ "body": [
+  "《Chess in the Park》是一位開發者為自己的小朋友製作的國際象棋遊戲，在 Hacker News 分享後受到關注。從畫面看來，遊戲以公園為主題，有一個共 5 站的「公園導覽」，看來是循序漸進的教學或挑戰。",
+  "對局介面有雙方各 3 分鐘的計時、悔棋按鈕和棋譜記錄，可以隨時開新局。",
+  "頁面資料不多，未能確定電腦的難度範圍。不過作為親子一起認識國際象棋的入門工具，它的出發點和簡潔設計都值得一試。"
+ ],
+ "pros": [
+  "簡潔易用，適合小朋友",
+  "有悔棋和導覽模式，降低門檻"
+ ],
+ "cons": [
+  "頁面資料少，內容份量未知",
+  "高手可能覺得太簡單"
+ ],
+ "tags": [
+  "國際象棋",
+  "親子",
+  "入門",
+  "對戰電腦"
+ ],
+ "genre": "策略",
+ "verdict": "普通",
+ "score": 6.3
+}

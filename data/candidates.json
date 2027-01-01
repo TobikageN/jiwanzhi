@@ -3416,6 +3416,414 @@
   "first_seen": "2027-01-01T19:37:18.924283+00:00"
  },
  {
+  "id": "21b95aecd54a",
+  "title": "Dune Taxi",
+  "url": "https://pulsetrade11.itch.io/dune-taxi",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzI0ODYxLnBuZw==/315x250%23c/ezStAd.png",
+  "summary": "Drive a little taxi over the dunes and bring everybody home. 5,000 levels, 5 cars.",
+  "price": "免費",
+  "hints": [],
+  "created": "2027-01-01T19:42:15+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "14fb399d093e",
+  "title": "hell laberynth (demo)",
+  "url": "https://rzayhgewr.itch.io/hell-laberynth-demo",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzI0NzUzLnBuZw==/315x250%23c/WjiSUY.png",
+  "summary": "Escala un laberinto de piedra y carne. Si caes, vuelves a empezar.",
+  "price": "免費",
+  "hints": [
+   "Platformer"
+  ],
+  "created": "2027-01-01T19:32:16+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "593c231736ac",
+  "title": "Jangada",
+  "url": "https://moisagame.itch.io/jangada",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzI0NDIyLnBuZw==/315x250%23c/rS7Hch.png",
+  "summary": "",
+  "price": "免費",
+  "hints": [
+   "Platformer"
+  ],
+  "created": "2027-01-01T19:35:48+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "ba5b286befe2",
+  "title": "Dirt Xtreme Racing",
+  "url": "https://xadai.itch.io/dirt-xtreme-racing",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIyMTg3LnBuZw==/315x250%23c/O4qBVa.png",
+  "summary": "",
+  "price": "免費",
+  "hints": [],
+  "created": "2027-01-01T19:18:46+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "c53b5c48d8ac",
+  "title": "CAR JFTOOL",
+  "url": "https://jftool.itch.io/car-jftool",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIzMzI4LnBuZw==/315x250%23c/G8huQ6.png",
+  "summary": "Corre, salta y modifica tu camioneta morada.",
+  "price": "免費",
+  "hints": [],
+  "created": "2027-01-01T19:20:16+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "f73353ff0a42",
+  "title": "Onde o Rio Dorme / Where the River Sleeps",
+  "url": "https://shirofalco.itch.io/onde-o-rio-dorme",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzI0Njc1LnBuZw==/315x250%23c/dxG5kx.png",
+  "summary": "Samurai sem senhor, rio fechado, naginata na mão: 8 missões de ação 3D no navegador.",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2027-01-01T19:40:17+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "456bba402c0b",
+  "title": "Jet Canyon",
+  "url": "https://escadron7.itch.io/jet-canyon",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzE4Mjc1LnBuZw==/315x250%23c/osriTx.png",
+  "summary": "A fun and realistic game about fighter jets!",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2027-01-01T18:21:46+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "3c06b0f709c1",
+  "title": "A Light Detour",
+  "url": "https://willroque.itch.io/a-light-detour",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzE5ODU0LnBuZw==/315x250%23c/d4wmdV.png",
+  "summary": "The station is right behind a black hole. Send your light the long way round.",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2027-01-01T18:51:50+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "84ccf390f743",
+  "title": "Mini Hospital",
+  "url": "https://polyvox-softworks.itch.io/mini-hospital",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzI0NjAwLnBuZw==/315x250%23c/t2skwX.png",
+  "summary": "",
+  "price": "免費",
+  "hints": [
+   "Simulation"
+  ],
+  "created": "2027-01-01T18:53:21+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "766c9a2bb143",
+  "title": "Hurricane Landfall",
+  "url": "https://gadzhiii.itch.io/hurricane-landfall",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIzODE4LnBuZw==/315x250%23c/ddUXr6.png",
+  "summary": "The hurricane is almost here. Save your neighbours, board up the house and try to make it through the storm.",
+  "price": "免費",
+  "hints": [
+   "Survival"
+  ],
+  "created": "2027-01-01T19:25:50+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "6387230a1f98",
+  "title": "Tea Pour",
+  "url": "https://yutopialab.itch.io/tea-pour",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzI0NTc5LnBuZw==/315x250%23c/WMAVWP.png",
+  "summary": "Sort layered Japanese teas, melt frosted cups with warm steam, serve every order.",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2027-01-01T19:39:09+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "27ad06df1499",
+  "title": "Mothwick",
+  "url": "https://ghostie26.itch.io/mothwick",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIyNTU5LmpwZw==/315x250%23c/9JPSxX.jpg",
+  "summary": "A cosy little witch game about a glowing book, a magical friend, and a village that needs its keeper.",
+  "price": "免費",
+  "hints": [
+   "Simulation"
+  ],
+  "created": "2027-01-01T19:21:11+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "8ed2fad7ef2a",
+  "title": "Babana",
+  "url": "https://theprince7.itch.io/babana",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzE5MzE5LnBuZw==/315x250%23c/okrGnk.png",
+  "summary": "babana-jeu.zip",
+  "price": "免費",
+  "hints": [],
+  "created": "2027-01-01T18:53:21+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "dee65ca89475",
+  "title": "Paper Empire / Império de Papel",
+  "url": "https://shirofalco.itch.io/paper-empire",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzI0MzY3LnBuZw==/315x250%23c/SStqxr.png",
+  "summary": "Start with a lemonade stand. End up owning the planet.",
+  "price": "免費",
+  "hints": [
+   "Simulation"
+  ],
+  "created": "2027-01-01T19:37:09+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "a95853575fa0",
+  "title": "MONSOON GRID",
+  "url": "https://hwangil-hub.itch.io/monsoon-grid",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzI0NDgzLnBuZw==/315x250%23c/WLjD9N.png",
+  "summary": "The jungle became a city. The tunnels became drains. A 3D urban tactical FPS across 4 seasons. (KO/EN/JA/ZH)",
+  "price": "免費",
+  "hints": [],
+  "created": "2027-01-01T19:37:14+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "120f8e923f17",
+  "title": "Rogue Survival: Último Herói",
+  "url": "https://jbnext.itch.io/rogue-survival-ultimo-heroi",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzA0NTQwLnBuZw==/315x250%23c/f7AQaV.png",
+  "summary": "",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2027-01-01T15:46:54+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "4b4fdb83876e",
+  "title": "Aventura do Pinguim",
+  "url": "https://gand51.itch.io/aventura-do-pinguim",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzI0MDQxLnBuZw==/315x250%23c/T2BaLk.png",
+  "summary": "Plataforma 2D com 11 fases, moedas, inimigos e chefões.",
+  "price": "免費",
+  "hints": [
+   "Platformer"
+  ],
+  "created": "2027-01-01T19:30:30+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "ba52d88d5c47",
+  "title": "Voidline",
+  "url": "https://depressivedonut.itch.io/voidline",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzI0MzA3LmdpZg==/original/56tZLi.gif",
+  "summary": "First-person parkour in your browser. Run the dashed line, leave your own.",
+  "price": "免費",
+  "hints": [
+   "Racing"
+  ],
+  "created": "2027-01-01T17:46:45+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "ecc61a3360cc",
+  "title": "Vaultillion",
+  "url": "https://bhavya8121-spy.itch.io/vaultillion",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIzOTg0LnBuZw==/315x250%23c/o497tC.png",
+  "summary": "Rob a bank by being funny. Five silly questions a day, judged by a robot.",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2027-01-01T19:33:13+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "d6490ae3813f",
+  "title": "The Rookery Atlas",
+  "url": "https://mbvariantai-ux.itch.io/the-rookery-atlas",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIzNjg2LmpwZw==/315x250%23c/Rp%2BVr%2F.jpg",
+  "summary": "Read the lighthouse beams and find the Copper Puffin. Explore 144 island surveys across four seasons.",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2027-01-01T19:30:09+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "a0801b38a1ed",
+  "title": "Grain & Gable",
+  "url": "https://mbvariantai-ux.itch.io/grain-and-gable",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIzODIzLmpwZw==/315x250%23c/Ml%2Bt%2BB.jpg",
+  "summary": "Fit a dovetail, plane a board and furnish ten neighbourhoods, one commission at a time.",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2027-01-01T19:31:26+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "f4fed94a94f5",
+  "title": "Mottlefin Reef",
+  "url": "https://mbvariantai-ux.itch.io/mottlefin-reef",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIzOTI2LmpwZw==/315x250%23c/5VAZqs.jpg",
+  "summary": "Brush silt from the coral, identify returning fish and plant a nursery that grows across your dives.",
+  "price": "免費",
+  "hints": [
+   "Simulation"
+  ],
+  "created": "2027-01-01T19:32:31+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "475ddfc710c2",
+  "title": "Glass Lake",
+  "url": "https://lockwoodguinevere.itch.io/glass-lake",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIzODIyLnBuZw==/315x250%23c/KB8pTY.png",
+  "summary": "",
+  "price": "免費",
+  "hints": [
+   "Sports"
+  ],
+  "created": "2027-01-01T19:19:47+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "af5c3506f55e",
+  "title": "The Last Forest / A Última Floresta",
+  "url": "https://shirofalco.itch.io/the-last-forest",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzI0MDI2LnBuZw==/315x250%23c/V9qjnW.png",
+  "summary": "Chop down 120 trees, haul the logs on your back, and sell everything at the camp computer. Until the forest runs out.",
+  "price": "免費",
+  "hints": [
+   "Simulation"
+  ],
+  "created": "2027-01-01T19:33:06+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "a79cebb531bb",
+  "title": "Vyom Raiders",
+  "url": "https://sohamnatsu.itch.io/vyom-raiders",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzA2NTgzLnBuZw==/315x250%23c/Bu%2BkZo.png",
+  "summary": "Fast 3 vs 3 spaceship battles. Free, with no download.",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2027-01-01T16:56:41+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "729b2941b85a",
+  "title": "브라운비트",
+  "url": "https://bichoncherry.itch.io/brown-beat",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIzNjIzLnBuZw==/315x250%23c/awsLUX.png",
+  "summary": "",
+  "price": "免費",
+  "hints": [],
+  "created": "2027-01-01T19:27:40+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "3c1a4d0b52be",
+  "title": "Wizi — One Way Out",
+  "url": "https://julianbreznik.itch.io/wizi-one-way-out",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIzOTc1LnBuZw==/315x250%23c/LhVLyq.png",
+  "summary": "Five open-hand card puzzles. Pick the only order that hits your bid against every legal reply.",
+  "price": "免費",
+  "hints": [
+   "Puzzle"
+  ],
+  "created": "2027-01-01T19:32:24+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "e0a761be7012",
+  "title": "Mud to Glory",
+  "url": "https://titanium-crown-games.itch.io/mud-to-glory",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzIwNzA0LnBuZw==/315x250%23c/Hx4TWo.png",
+  "summary": "Turn a mud pitch and one cow into a European champion. An incremental football autobattler.",
+  "price": "免費",
+  "hints": [
+   "Sports"
+  ],
+  "created": "2027-01-01T18:57:19+00:00",
+  "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
   "id": "0eac8c113a6a",
   "title": "Ebbe",
   "url": "https://superartifical.itch.io/ebbe",
@@ -3535,6 +3943,34 @@
   "first_seen": "2027-01-01T19:37:18.924283+00:00"
  },
  {
+  "id": "2173ccae681e",
+  "title": "Porselen",
+  "url": "https://kremsant.itch.io/porselen",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1Njc1MTIwLnBuZw==/315x250%23c/tspwWI.png",
+  "summary": "",
+  "price": "免費",
+  "hints": [],
+  "created": "2027-01-01T11:25:40+00:00",
+  "score": 26.9,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "c42d8a399134",
+  "title": "Левиафан: Лабиринт Ле Маршана",
+  "url": "https://kirillshavlovskiy.itch.io/leviathan-labyrinth",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzAzNTY2LnBuZw==/315x250%23c/58I4uH.png",
+  "summary": "Хоррор: собери узор шкатулки, и стена впереди исчезнет.",
+  "price": "免費",
+  "hints": [
+   "Adventure"
+  ],
+  "created": "2027-01-01T13:00:33+00:00",
+  "score": 26.9,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
   "id": "e0c64b5d42f6",
   "title": "Magilex",
   "url": "https://guiltance.itch.io/magilex",
@@ -3563,6 +3999,21 @@
   "created": "2026-12-30T10:38:54+00:00",
   "score": 26.8,
   "first_seen": "2026-12-31T00:37:42.093910+00:00"
+ },
+ {
+  "id": "b11b45401182",
+  "title": "Bayou Bites: Last Call",
+  "url": "https://mrdev123.itch.io/bayou-bites-last-call",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NjUwODk5LmpwZWc=/315x250%23c/S055I%2B.jpeg",
+  "summary": "Bayou Bites: Last Call is a first-person psychological survival-horror game",
+  "price": "免費",
+  "hints": [
+   "Survival"
+  ],
+  "created": "2027-01-01T05:34:21+00:00",
+  "score": 26.8,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
  },
  {
   "id": "2f3ffdd18961",

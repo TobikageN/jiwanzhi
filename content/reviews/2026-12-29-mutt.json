@@ -1,0 +1,30 @@
+{
+ "candidate_id": "6340b7aee3d3",
+ "status": "published",
+ "date": "2026-12-29",
+ "slug": "mutt",
+ "title_original": "貓狗大戰 HTML5 重製版",
+ "url": "https://game76420.github.io/mutt",
+ "personal": true,
+ "image": "covers/mutt.jpg",
+ "source": "高登討論區 遊戲台",
+ "discussion": "https://forum.hkgolden.com/thread/8115551/page/1",
+ "price": "免費",
+ "title_zh": "貓狗大戰 HTML5 重製版",
+ "one_liner": "貓和狗隔著籬笆互相投擲雜物的回合制對戰遊戲。",
+ "how_to_play": "選擇當貓或當狗，按住角色蓄力，放開便投擲，要留意風力；先把對方體力打完的一方獲勝。",
+ "devices": "電腦及手機瀏覽器",
+ "play_time": "每局約數分鐘",
+ "languages": "繁體中文",
+ "body": [
+  "《貓狗大戰 HTML5 重製版》是一款回合制投擲遊戲：貓和狗隔著籬笆輪流向對方擲東西，投擲力度靠按住角色蓄力決定，同時要計算風力影響，先耗盡對方體力的一方勝出。單人模式可選擇當貓（Fleabag）或當狗（Mutt），由電腦操控另一方，狗方先攻。",
+  "遊戲是 2000 年 gametuner.com 推出的 Flash 遊戲的網頁重製版，由個人開發者製作，放在 GitHub Pages 上，在高登討論區遊戲台分享。重製者表示玩法與數值依照原版 Flash 檔的反編譯資料還原，圖形與音效取自原版素材，原作版權屬 gametuner.com。"
+ ],
+ "tags": [
+  "投擲",
+  "回合制",
+  "Flash 重製",
+  "懷舊"
+ ],
+ "genre": "休閒"
+}

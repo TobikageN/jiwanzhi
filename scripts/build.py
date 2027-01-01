@@ -88,7 +88,7 @@ def page(title: str, body: str, desc: str = TAGLINE, image: str = "", path: str 
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="{BASE}"><span class="mark">遊</span><span>{SITE}<br><small>WEBPLAYLAND</small></span></a>
-  <nav><a href="{BASE}">最新遊戲</a><a href="{BASE}about/">關於</a><a class="rss" href="{BASE}feed.xml">RSS</a><a href="mailto:{CONTACT}">聯絡</a></nav>
+  <nav><a href="{BASE}">最新遊戲</a><a href="{BASE}saved/">收藏<span class="bm-count" hidden></span></a><a href="{BASE}about/">關於</a><a class="rss" href="{BASE}feed.xml">RSS</a><a href="mailto:{CONTACT}">聯絡</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -157,6 +157,20 @@ def personal_note(r: dict) -> str:
             "遊玩時請勿下載任何檔案，也不要輸入密碼或個人資料。</p>")
 
 
+def bookmark_data(r: dict) -> dict:
+    """What the bookmark button saves in the visitor's browser, to list it on /saved/."""
+    return {"slug": r["slug"], "title": r["title_zh"], "one_liner": r["one_liner"], "genre": r["genre"],
+            "image": img_src(r.get("image", "")), "personal": bool(r.get("personal"))}
+
+
+def saved() -> str:
+    body = """<section class="hero"><h1>我的<em>收藏</em></h1>
+<p class="lead">在遊戲頁面按「☆ 收藏」，遊戲就會留在這裡。收藏只儲存在你這部裝置的瀏覽器，不用登入；清除瀏覽器資料或換了裝置就會看不到。</p></section>
+<div class="grid" id="saved-grid"></div>
+<p class="empty" id="saved-empty" hidden>還沒有收藏任何遊戲。到<a href="{BASE}" style="color:var(--accent)">最新遊戲</a>看看吧。</p>""".replace("{BASE}", BASE)
+    return page("我的收藏", body, path="saved/")
+
+
 def review_page(r: dict, items: list[dict]) -> str:
     paras = "".join(f"<p>{e(p)}</p>" for p in r["body"])
     tags = " ".join(f'<span class="tag">{e(t)}</span>' for t in r.get("tags", []))
@@ -169,7 +183,10 @@ def review_page(r: dict, items: list[dict]) -> str:
     <h1>{e(r['title_zh'])}</h1>
     <div class="orig">{e(r['title_original'])}</div>
     <p class="oneliner">{e(r['one_liner'])}</p>
-    <a class="btn" href="{e(r['url'])}" rel="noopener" target="_blank">{e(r.get("button") or "▶ 立即試玩")}</a>
+    <div class="actions">
+      <a class="btn" href="{e(r['url'])}" rel="noopener" target="_blank">{e(r.get("button") or "▶ 立即試玩")}</a>
+      <button class="btn ghost bm" type="button" aria-pressed="false" data-bm="{e(json.dumps(bookmark_data(r), ensure_ascii=False))}">☆ 收藏</button>
+    </div>
   </div>
 </section>
 <div class="article">
@@ -299,6 +316,7 @@ def main() -> None:
     shutil.copytree(ROOT / "static", DIST)
     write("index.html", index(items))
     write("about/index.html", about())
+    write("saved/index.html", saved())
     write("admin/index.html", admin(items))
     # Cloudflare Pages serves this for unknown links, including games taken down.
     write("404.html", page("找不到這一頁", f"""<div class="article" style="padding-top:30px">
@@ -309,7 +327,7 @@ def main() -> None:
         write(f"r/{r['slug']}/index.html", review_page(r, items))
     write("feed.xml", feed(items))
     write("sitemap.xml", sitemap(items))
-    write("robots.txt", f"User-agent: *\nDisallow: {BASE}admin/\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nDisallow: {BASE}admin/\nDisallow: {BASE}saved/\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
     write("manifest.webmanifest", manifest())
     write("sw.js", service_worker())
     write(".nojekyll", "")

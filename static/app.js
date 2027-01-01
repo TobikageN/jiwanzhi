@@ -106,3 +106,90 @@
     navigator.serviceWorker.register(base + "sw.js").catch(function () {});
   }
 })();
+
+// Bookmarks: kept only in this browser (localStorage), no login and no cookies.
+// Game pages have a "☆ 收藏" button; /saved/ lists what was saved; the nav shows a count.
+(function () {
+  var KEY = "bookmarks";
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
+  }
+  function store(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+    showCount(list);
+  }
+  function showCount(list) {
+    var els = document.querySelectorAll(".bm-count");
+    for (var i = 0; i < els.length; i++) {
+      els[i].textContent = list.length ? " " + list.length : "";
+      els[i].hidden = !list.length;
+    }
+  }
+  function has(list, slug) {
+    for (var i = 0; i < list.length; i++) if (list[i].slug === slug) return true;
+    return false;
+  }
+  showCount(load());
+
+  var btn = document.querySelector(".bm");
+  if (btn) {
+    var game = JSON.parse(btn.getAttribute("data-bm"));
+    var paint = function () {
+      var on = has(load(), game.slug);
+      btn.textContent = on ? "★ 已收藏" : "☆ 收藏";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.classList.toggle("on", on);
+    };
+    btn.addEventListener("click", function () {
+      var list = load().filter(function (g) { return g.slug !== game.slug; });
+      if (list.length === load().length) { game.saved = Date.now(); list.unshift(game); }
+      store(list);
+      paint();
+    });
+    paint();
+  }
+
+  var grid = document.getElementById("saved-grid");
+  if (grid) {
+    var logo = document.querySelector(".logo");
+    var base = (logo && logo.getAttribute("href")) || "/";
+    var render = function () {
+      var list = load();
+      grid.innerHTML = "";
+      document.getElementById("saved-empty").hidden = list.length > 0;
+      list.forEach(function (g) {
+        var a = document.createElement("a");
+        a.className = "card";
+        a.href = base + "r/" + encodeURIComponent(g.slug) + "/";
+        var cover = document.createElement("div");
+        cover.className = "cover";
+        cover.style.backgroundImage = g.image ? "url('" + g.image.replace(/'/g, "%27") + "')"
+                                              : "linear-gradient(135deg,#ff5d73,#6ad7ff)";
+        var body = document.createElement("div");
+        body.className = "body";
+        var h = document.createElement("h3"); h.textContent = g.title;
+        var p = document.createElement("p"); p.textContent = g.one_liner;
+        var meta = document.createElement("div"); meta.className = "meta";
+        var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = g.genre;
+        meta.appendChild(tag);
+        if (g.personal) {
+          var ps = document.createElement("span"); ps.className = "personal"; ps.textContent = "個人網站";
+          meta.appendChild(ps);
+        }
+        var rm = document.createElement("button");
+        rm.type = "button"; rm.className = "unsave"; rm.textContent = "移除";
+        rm.setAttribute("aria-label", "從收藏移除 " + g.title);
+        rm.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          store(load().filter(function (x) { return x.slug !== g.slug; }));
+          render();
+        });
+        meta.appendChild(rm);
+        body.appendChild(h); body.appendChild(p); body.appendChild(meta);
+        a.appendChild(cover); a.appendChild(body);
+        grid.appendChild(a);
+      });
+    };
+    render();
+  }
+})();

@@ -41,7 +41,7 @@ SCHEMA = {
     "type": "object",
     "additionalProperties": False,
     "required": ["skip", "skip_reason", "title_zh", "slug", "genre", "tags", "one_liner", "body",
-                 "how_to_play", "devices", "play_time", "languages"],
+                 "how_to_play", "play_time", "languages"],
     "properties": {
         "skip": {"type": "boolean"},
         "skip_reason": {"type": "string"},
@@ -52,7 +52,6 @@ SCHEMA = {
         "one_liner": {"type": "string"},
         "body": {"type": "array", "items": {"type": "string"}},
         "how_to_play": {"type": "string"},
-        "devices": {"type": "string"},
         "play_time": {"type": "string"},
         "languages": {"type": "string"},
     },

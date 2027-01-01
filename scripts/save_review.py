@@ -23,7 +23,7 @@ from discover import page_info, unsafe_reason  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 GENRES = ["動作", "解謎", "策略", "模擬", "角色扮演", "冒險", "休閒", "射擊", "競速", "音樂", "恐怖", "多人", "其他"]
 OPINION = re.compile(r"值得|推介|推薦|必玩|好玩|出色|精彩|可惜|略嫌|優點|缺點|適合")
-TEXT = ["title_zh", "one_liner", "how_to_play", "devices", "play_time", "languages"]
+TEXT = ["title_zh", "one_liner", "how_to_play", "play_time", "languages"]
 LISTS = ["body", "tags"]
 
 

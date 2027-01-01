@@ -139,7 +139,7 @@ def index(items: list[dict]) -> str:
     <span class="verdict">{"熱門" if f.get("hot") else "最新上架"}</span> {demo_badge(f, hot=False)}
     <h2>{e(f['title_zh'])}</h2>
     <p class="oneliner" style="margin:0 0 12px">{e(f['one_liner'])}</p>
-    <span class="tag">{e(f['genre'])}</span> <small style="color:var(--muted)">{e(f['devices'])}・{e(f['play_time'])}</small>
+    <span class="tag">{e(f['genre'])}</span> <small style="color:var(--muted)">{e(f['play_time'])}</small>
   </div>
 </a>
 <div class="tools">{chips}<input id="q" class="search" type="search" placeholder="搜尋遊戲…" aria-label="搜尋遊戲"></div>
@@ -175,7 +175,6 @@ def review_page(r: dict, items: list[dict]) -> str:
 <div class="article">
   <div class="facts">
     <div class="fact"><b>價格</b>{e(r.get('price') or '—')}</div>
-    <div class="fact"><b>裝置</b>{e(r['devices'])}</div>
     <div class="fact"><b>遊玩時間</b>{e(r['play_time'])}</div>
     <div class="fact"><b>語言</b>{e(r['languages'])}</div>
     <div class="fact"><b>架設平台</b>{e(host_label(r['url']))}</div>

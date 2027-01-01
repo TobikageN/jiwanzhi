@@ -7,9 +7,10 @@ Sources (all public, no login):
   4. Reddit r/WebGames (often rate-limited; skipped on failure)
   5. data/manual.txt  -> any URL you paste in yourself, one per line (may be a personal site)
 
-Safety: games found automatically are kept only if they are https links on trusted
-sites (data/trusted_domains.txt). Links in data/manual.txt may also be on a developer's
-own site ("personal site"), if they pass the extra checks in page_info().
+Safety: itch.io games are kept only if they are https links on trusted sites
+(data/trusted_domains.txt). Links from Hacker News, Reddit and data/manual.txt may also be
+on a developer's own site ("personal site"), if they pass the blocklist check in
+unsafe_reason() and the extra page checks in page_info().
 
 Output: data/candidates.json (merged with previous runs, ranked by score).
 Run:  python scripts/discover.py
@@ -256,6 +257,7 @@ def hacker_news() -> list[dict]:
         created = datetime.fromtimestamp(h["created_at_i"], timezone.utc)
         out.append({
             "id": cid(link), "title": title, "url": norm_url(link), "source": "Hacker News",
+            "personal": not is_trusted(link),
             "image": "", "summary": strip_tags(h.get("story_text") or "")[:300], "price": "免費",
             "hints": [], "created": created.isoformat(),
             "score": round(35 + min(h.get("points", 0), 300) / 6 - age_days(created), 1),
@@ -275,6 +277,7 @@ def reddit() -> list[dict]:
         created = datetime.fromtimestamp(p["created_utc"], timezone.utc)
         out.append({
             "id": cid(link), "title": p["title"], "url": norm_url(link), "source": "Reddit r/WebGames",
+            "personal": not is_trusted(link),
             "image": "", "summary": "", "price": "免費", "hints": [p.get("link_flair_text") or ""],
             "created": created.isoformat(),
             "score": round(30 + min(p.get("ups", 0), 600) / 15 - age_days(created), 1),

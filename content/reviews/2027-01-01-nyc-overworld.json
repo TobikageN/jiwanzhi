@@ -1,0 +1,29 @@
+{
+ "candidate_id": "8e967abcce09",
+ "status": "published",
+ "date": "2027-01-01",
+ "slug": "nyc-overworld",
+ "title_original": "NYC Overworld",
+ "url": "https://nycoverworld.volkopat.me",
+ "personal": true,
+ "image": "covers/nyc-overworld.jpg",
+ "source": "Hacker News",
+ "discussion": "https://news.ycombinator.com/item?id=51065080",
+ "price": "免費",
+ "title_zh": "紐約大世界",
+ "one_liner": "在瀏覽器裏自由走遍按 1:1 比例重建的紐約曼哈頓。",
+ "how_to_play": "打開網頁即可開始，在曼哈頓街道上自由漫遊，可以上車駕駛，亦有小遊戲和通緝等級系統。",
+ "devices": "瀏覽器（需開啟硬件加速）",
+ "play_time": "不限，自由探索",
+ "languages": "英文",
+ "body": [
+  "《NYC Overworld》是一款在瀏覽器執行的 3D 開放世界遊戲，以 1:1 比例重建紐約曼哈頓，地圖資料來自 OpenStreetMap。玩家可以在城市中自由漫遊，遊戲內亦加入了小遊戲、搶車和通緝等級等玩法。",
+  "遊戲由一位個人開發者借助 AI 工具製作，目前仍屬測試版，開發者表示屬概念驗證性質，並非以故事為主。遊戲與紐約大都會運輸署（MTA）或任何真實商戶無關。由於畫面需要顯示卡運算，瀏覽器須開啟「硬件加速」才能順暢執行。"
+ ],
+ "tags": [
+  "開放世界",
+  "3D",
+  "AI 開發"
+ ],
+ "genre": "冒險"
+}

@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from discover import unsafe_reason  # noqa: E402
+from discover import page_info, unsafe_reason  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 GENRES = ["動作", "解謎", "策略", "模擬", "角色扮演", "冒險", "休閒", "射擊", "競速", "音樂", "恐怖", "多人", "其他"]
@@ -82,11 +82,16 @@ def save(path: str) -> None:
     slug = re.sub(r"[^a-z0-9-]+", "-", str(d.get("slug", "")).lower()).strip("-") or c["id"]
     review = {
         "candidate_id": c["id"], "status": "published", "date": date, "slug": slug,
-        "title_original": c.get("title") or d["title_original"].strip(), "url": c["url"],
+        "title_original": str(d.get("title_original") or "").strip() or c.get("title"), "url": c["url"],
         "personal": bool(c.get("personal")), "image": d.get("image") or c.get("image", ""),
         "source": c["source"], "discussion": c.get("discussion", ""), "price": d.get("price") or c.get("price", ""),
         **{k: d[k] for k in TEXT + LISTS + ["genre"]},
     }
+    if not review["image"]:  # Hacker News / Reddit finds carry no picture: use the page's og:image
+        try:
+            review["image"] = page_info(c["url"])[1]
+        except Exception:
+            pass
     from covers import localize  # keep the cover on our own site, shrunk for phones
     review["image"] = localize(review)
     out = ROOT / "content" / "reviews" / f"{date}-{slug}.json"

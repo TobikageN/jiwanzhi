@@ -4,11 +4,14 @@ Sources (all public, no login):
   1. itch.io "New & Popular" web games  -> best signal (new AND getting plays)
   2. itch.io "Newest" web games          -> high volume, low signal
   3. Hacker News "Show HN" posts about games (Algolia API)
-  4. Reddit r/WebGames (often rate-limited; skipped on failure)
-  5. data/manual.txt  -> any URL you paste in yourself, one per line (may be a personal site)
+  4. PTT (C_Chat searches for 網頁遊戲 / 網頁版, and the GameDesign board) - Taiwan
+  5. HKGolden 高登討論區 遊戲台 - Hong Kong
+     (4 and 5 are marked "region": "港台" and come first among personal-site games;
+      LIHKG and Dcard block automated reading, Reddit is not used)
+  6. data/manual.txt  -> any URL you paste in yourself, one per line (may be a personal site)
 
 Safety: itch.io games are kept only if they are https links on trusted sites
-(data/trusted_domains.txt). Links from Hacker News, Reddit and data/manual.txt may also be
+(data/trusted_domains.txt). Links from Hacker News, PTT, HKGolden and data/manual.txt may also be
 on a developer's own site ("personal site"), if they pass the blocklist check in
 unsafe_reason() and the extra page checks in page_info().
 
@@ -286,6 +289,95 @@ def reddit() -> list[dict]:
     return out
 
 
+# ---------- Hong Kong / Taiwan forums ----------
+# Posts where players and developers share web games they made; the game link is taken
+# from the post itself. Social, video, app-store and Steam links are not games we list.
+FORUM_MAX_AGE = 21
+NOT_GAME_HOSTS = re.compile(
+    r"(^|\.)(ptt\.cc|pttweb\.cc|imgur\.com|youtube\.com|youtu\.be|facebook\.com|fb\.watch|x\.com|"
+    r"twitter\.com|instagram\.com|threads\.net|threads\.com|discord\.gg|discord\.com|play\.google\.com|"
+    r"apps\.apple\.com|steampowered\.com|steamcommunity\.com|github\.com|hkgolden\.com|google\.com|"
+    r"goo\.gl|wikipedia\.org|pixiv\.net|bilibili\.com|twitch\.tv|reddit\.com|gamer\.com\.tw|"
+    r"lihkg\.com|patreon\.com|forms\.gle|bit\.ly|reurl\.cc|tinyurl\.com|medium\.com|linktr\.ee|"
+    r"dcard\.tw|ettoday\.net|udn\.com|yahoo\.com|4gamers\.com\.tw|gnn\.gamer\.com\.tw|hk01\.com)$", re.I)
+IMAGE_EXT = re.compile(r"\.(jpe?g|png|gif|webp|mp4|webm)(\?|#|$)", re.I)
+FORUM_GAME_WORDS = re.compile(r"網頁|遊戲|小遊戲|html|web|試玩|game|自製|做咗|整咗|做了", re.I)
+
+
+def game_link(body_html: str) -> str:
+    """The first link in a post that could be a playable web game."""
+    for u in re.findall(r"https?://[^\s\"'<>]+", html.unescape(body_html)):
+        if IMAGE_EXT.search(u) or NOT_GAME_HOSTS.search(host_of(u)):
+            continue
+        return u
+    return ""
+
+
+def forum_item(link: str, title: str, source: str, body: str, created: datetime, base: float, discussion: str) -> dict:
+    return {
+        "id": cid(link), "title": title, "url": norm_url(link), "source": source,
+        "personal": not is_trusted(link), "region": "港台",
+        "image": "", "summary": body[:600], "price": "免費", "hints": [],
+        "created": created.isoformat(), "score": round(base - age_days(created), 1),
+        "discussion": discussion,
+    }
+
+
+def ptt() -> list[dict]:
+    pages = ["https://www.ptt.cc/bbs/C_Chat/search?q=%E7%B6%B2%E9%A0%81%E9%81%8A%E6%88%B2",  # 網頁遊戲
+             "https://www.ptt.cc/bbs/C_Chat/search?q=%E7%B6%B2%E9%A0%81%E7%89%88",            # 網頁版
+             "https://www.ptt.cc/bbs/GameDesign/index.html"]
+    posts = {}
+    for page in pages:
+        req = urllib.request.Request(page, headers={"User-Agent": UA, "Cookie": "over18=1"})
+        raw = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "replace")
+        for path, title in re.findall(r'<a href="(/bbs/[^"]+/M\.(?:\d+)\.A\.[0-9A-F]+\.html)">([^<]+)</a>', raw):
+            title = html.unescape(title).strip()
+            if title.startswith(("Re:", "Fw:", "[公告]", "[情報]", "[新聞]", "[請益]")) or not FORUM_GAME_WORDS.search(title):
+                continue
+            posts[path] = title
+    out = []
+    for path, title in posts.items():
+        created = datetime.fromtimestamp(int(re.search(r"M\.(\d+)\.", path).group(1)), timezone.utc)
+        if age_days(created) > FORUM_MAX_AGE:
+            continue
+        url = "https://www.ptt.cc" + path
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Cookie": "over18=1"})
+        raw = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "replace")
+        m = re.search(r'id="main-content"[^>]*>(.*?)(<span class="f2">※ 發信站|$)', raw, re.S)
+        body_html = re.sub(r'(?s)<div class="article-metaline.*?</div>\s*</div>', " ", m.group(1) if m else "")
+        link = game_link(body_html)
+        if not link:
+            continue
+        pushes = raw.count('class="hl push-tag">推')
+        body = re.sub(r"\s+", " ", strip_tags(body_html)).strip()
+        board = path.split("/")[2]
+        out.append(forum_item(link, re.sub(r"^\[[^\]]+\]\s*", "", title), f"PTT {board}", body,
+                              created, 70 + min(pushes, 100) / 4, url))
+        time.sleep(0.5)
+    return out
+
+
+def hkgolden() -> list[dict]:
+    out = []
+    for pg in (1, 2, 3):
+        d = json.loads(fetch(f"https://api.hkgolden.com/v1/topics/GM/{pg}?limit=-1"))
+        for t in d["data"]["list"]:
+            created = datetime.fromtimestamp(t["messageDate"] / 1000, timezone.utc)
+            if age_days(created) > FORUM_MAX_AGE or not re.search(r"網頁|html|web ?game|自製|做咗|整咗|試玩", t["title"], re.I):
+                continue
+            v = json.loads(fetch(f"https://api.hkgolden.com/v1/view/{t['id']}/1?limit=1"))["data"]
+            link = game_link(v.get("content") or "")
+            if not link:
+                continue
+            body = re.sub(r"\s+", " ", strip_tags((v.get("content") or "").replace("<br />", " "))).strip()
+            out.append(forum_item(link, t["title"], "高登討論區 遊戲台", body, created,
+                                  70 + min(t.get("totalReplies", 0), 100) / 4,
+                                  f"https://forum.hkgolden.com/thread/{t['id']}/page/1"))
+            time.sleep(0.5)
+    return out
+
+
 def manual() -> list[dict]:
     f = DATA / "manual.txt"
     if not f.exists():
@@ -305,7 +397,8 @@ SOURCES = [
     ("itch.io 新晉熱門", lambda: itch("new-and-popular", "itch.io 新晉熱門", POPULAR_MAX_AGE, 55)),
     ("itch.io 最新", lambda: itch("newest", "itch.io 最新", NEWEST_MAX_AGE, 15)),
     ("Hacker News", hacker_news),
-    ("Reddit", reddit),
+    ("PTT", ptt),
+    ("高登討論區", hkgolden),
     ("manual", manual),
 ]
 

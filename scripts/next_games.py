@@ -32,9 +32,11 @@ def main() -> None:
     skipped = json.loads(skipped_f.read_text(encoding="utf-8")) if skipped_f.exists() else {}
     queue = [c for c in json.loads((ROOT / "data" / "candidates.json").read_text(encoding="utf-8"))
              if c["id"] not in done and c["id"] not in skipped]
-    # Personal-site games rank lower than busy itch.io ones, so put the best two first:
-    # each day's list then has some games from developers' own websites.
-    personal = [c for c in queue if c.get("personal")][:2]
+    # Personal-site games rank lower than busy itch.io ones, so put the best two first,
+    # Hong Kong / Taiwan finds (PTT, HKGolden) ahead of the rest: each day's list then has
+    # some games from developers' own websites, mainly local ones.
+    personal = sorted((c for c in queue if c.get("personal")),
+                      key=lambda c: (c.get("region") == "港台", c["score"]), reverse=True)[:2]
     queue = personal + [c for c in queue if c not in personal]
 
     out = []

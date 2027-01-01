@@ -1,0 +1,30 @@
+{
+ "candidate_id": "0e8f701ceef0",
+ "status": "published",
+ "date": "2027-01-01",
+ "slug": "votive-town",
+ "title_original": "Votive Town",
+ "url": "https://votivetown.com/play",
+ "personal": true,
+ "image": "covers/votive-town.jpg",
+ "source": "PTT GameDesign",
+ "discussion": "https://www.ptt.cc/bbs/GameDesign/M.1798048582.A.D2B.html",
+ "price": "免費",
+ "title_zh": "Votive Town",
+ "one_liner": "在下雪的多人小鎮留下熱可可，並在聖誕樹掛上願望",
+ "how_to_play": "在瀏覽器開啟網頁進入小鎮，可留下熱可可或在聖誕樹掛上願望。頁面未有列出具體按鍵。",
+ "devices": "網頁瀏覽器（頁面未有列明支援裝置）",
+ "play_time": "未有資料",
+ "languages": "未有資料",
+ "body": [
+  "《Votive Town》是一款以下雪小鎮為背景的多人網頁遊戲。玩家可以在鎮上留一杯熱可可給下一位到訪的人，也可以在聖誕樹掛上自己的願望。據開發者介紹，遊戲希望讓陌生人透過這些互動逐漸認識彼此。",
+  "遊戲於 2026 年 12 月下旬在 PTT 發布，開發者當時預告在平安夜晚上 9 時舉行聖誕樹亮燈活動，讓玩家一同等候亮燈。遊戲可在瀏覽器免費開啟，開發者亦邀請玩家就不清楚的地方提出意見。"
+ ],
+ "tags": [
+  "多人小鎮",
+  "雪景",
+  "聖誕",
+  "交流"
+ ],
+ "genre": "多人"
+}

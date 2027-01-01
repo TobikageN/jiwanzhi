@@ -1069,7 +1069,7 @@
    "Simulation"
   ],
   "created": "2026-12-29T23:49:07+00:00",
-  "score": 66.2,
+  "score": 66.1,
   "first_seen": "2027-01-01T19:23:43.853904+00:00"
  },
  {
@@ -3631,21 +3631,6 @@
   "first_seen": "2027-01-01T19:46:27.464759+00:00"
  },
  {
-  "id": "120f8e923f17",
-  "title": "Rogue Survival: Último Herói",
-  "url": "https://jbnext.itch.io/rogue-survival-ultimo-heroi",
-  "source": "itch.io 最新",
-  "image": "https://img.itch.zone/aW1nLzM1NzA0NTQwLnBuZw==/315x250%23c/f7AQaV.png",
-  "summary": "",
-  "price": "免費",
-  "hints": [
-   "Action"
-  ],
-  "created": "2027-01-01T15:46:54+00:00",
-  "score": 27.0,
-  "first_seen": "2027-01-01T19:46:27.464759+00:00"
- },
- {
   "id": "4b4fdb83876e",
   "title": "Aventura do Pinguim",
   "url": "https://gand51.itch.io/aventura-do-pinguim",
@@ -3821,6 +3806,21 @@
   ],
   "created": "2027-01-01T18:57:19+00:00",
   "score": 27.0,
+  "first_seen": "2027-01-01T19:46:27.464759+00:00"
+ },
+ {
+  "id": "120f8e923f17",
+  "title": "Rogue Survival: Último Herói",
+  "url": "https://jbnext.itch.io/rogue-survival-ultimo-heroi",
+  "source": "itch.io 最新",
+  "image": "https://img.itch.zone/aW1nLzM1NzA0NTQwLnBuZw==/315x250%23c/f7AQaV.png",
+  "summary": "",
+  "price": "免費",
+  "hints": [
+   "Action"
+  ],
+  "created": "2027-01-01T15:46:54+00:00",
+  "score": 26.9,
   "first_seen": "2027-01-01T19:46:27.464759+00:00"
  },
  {

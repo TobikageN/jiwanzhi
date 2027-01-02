@@ -1,0 +1,31 @@
+{
+ "candidate_id": "31c459d38e91",
+ "status": "published",
+ "date": "2027-01-02",
+ "slug": "big-dill",
+ "title_original": "Big Dill",
+ "url": "https://playbigdill.com",
+ "personal": true,
+ "image": "covers/big-dill.jpg",
+ "source": "Hacker News",
+ "discussion": "https://news.ycombinator.com/item?id=51148106",
+ "price": "免費",
+ "title_zh": "Big Dill",
+ "one_liner": "在瀏覽器進行單打或雙打的 3D 多人匹克球遊戲",
+ "how_to_play": "在瀏覽器開啟網站，選擇單打或雙打，與朋友、網上玩家或機械人對戰；詳細操作可參閱網站的玩法與規則說明。",
+ "play_time": "未有資料",
+ "languages": "英文",
+ "body": [
+  "《Big Dill》是一款以匹克球（Pickleball）為題材的 3D 多人運動遊戲，採用街機風格。玩家可以進行一對一單打或二對二雙打，對手可以是朋友、網上的其他玩家，或由電腦控制的機械人。",
+  "遊戲網站設有玩法與規則說明，並有專頁介紹角色、裝備和球場。開發者在 Hacker News 發文表示，自己是匹克球愛好者，希望與朋友分隔兩地時也能一起打球，於是用了數個月製作這款遊戲。",
+  "遊戲在瀏覽器內執行，毋須下載，據網站介紹支援桌面電腦和流動裝置。網站介紹以英文撰寫，並註明可免費遊玩。"
+ ],
+ "tags": [
+  "匹克球",
+  "運動",
+  "3D",
+  "多人連線",
+  "街機"
+ ],
+ "genre": "多人"
+}

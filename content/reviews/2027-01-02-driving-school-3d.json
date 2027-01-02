@@ -1,0 +1,31 @@
+{
+ "candidate_id": "ae724ca9c61f",
+ "status": "published",
+ "date": "2027-01-02",
+ "slug": "driving-school-3d",
+ "title_original": "自動車教習所3D",
+ "url": "https://tantan5005.itch.io/drivingschool3d",
+ "personal": false,
+ "image": "covers/driving-school-3d.jpg",
+ "source": "itch.io 新晉熱門",
+ "discussion": "",
+ "price": "免費",
+ "title_zh": "汽車駕駛學校 3D",
+ "one_liner": "由駕駛學校學車考牌，再駕車接載乘客和送餐的模擬遊戲",
+ "how_to_play": "在遊戲頁面按「Run game」開始，先完成教習所的駕駛訓練並考取執照，再接受計程車或外送工作；頁面沒有列出按鍵操作。",
+ "play_time": "未有資料",
+ "languages": "日文",
+ "body": [
+  "《自動車教習所3D》是一款 3D 駕駛模擬遊戲，以日本的駕駛學校為題材。玩家先在教習所接受駕駛訓練，練習駕駛技術，目標是考取駕駛執照。據開發者介紹，遊戲內容亦涵蓋道路交通法規。",
+  "取得駕駛執照後，玩家可以從事計程車（的士）或外送工作，把乘客或餐點安全送到目的地，從中賺取金錢。整個流程分為三個階段：在教習所練習、考取執照，以及就職賺錢。",
+  "遊戲由 Tantan5005 製作，於 2027 年 1 月在 itch.io 發布，可在瀏覽器直接遊玩，毋須下載。遊戲頁面以日文撰寫，開發者註明製作過程有使用 AI 輔助。"
+ ],
+ "tags": [
+  "駕駛",
+  "3D",
+  "考車牌",
+  "的士",
+  "外送"
+ ],
+ "genre": "模擬"
+}

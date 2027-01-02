@@ -184,9 +184,10 @@ def review_page(r: dict, items: list[dict]) -> str:
     <div class="orig">{e(r['title_original'])}</div>
     <p class="oneliner">{e(r['one_liner'])}</p>
     <div class="actions">
-      <a class="btn" href="{e(r['url'])}" rel="noopener" target="_blank">{e(r.get("button") or "▶ 立即試玩")}</a>
+      <a class="btn" href="{e(r['url'])}" rel="noopener" target="_blank">前往遊戲網站 ↗</a>
       <button class="btn ghost bm" type="button" aria-pressed="false" data-bm="{e(json.dumps(bookmark_data(r), ensure_ascii=False))}">☆ 收藏</button>
     </div>
+    <p class="outlink">外部網站：<a href="{e(r['url'])}" rel="noopener" target="_blank">{e(r['url'])}</a></p>
   </div>
 </section>
 <div class="article">

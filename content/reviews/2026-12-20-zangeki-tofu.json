@@ -1,0 +1,30 @@
+{
+ "candidate_id": "a2bf288e8646",
+ "status": "published",
+ "date": "2026-12-20",
+ "slug": "zangeki-tofu",
+ "title_original": "斬撃豆腐",
+ "url": "https://zangeki-tofu.kumao.app",
+ "personal": true,
+ "image": "covers/zangeki-tofu.jpg",
+ "source": "日本網絡熱話（電ファミニコゲーマー等報道）",
+ "discussion": "https://news.denfaminicogamer.jp/kikakuthetower/261231x",
+ "price": "免費",
+ "title_zh": "斬擊豆腐",
+ "one_liner": "化身砧板上的一磚豆腐，一邊閃避廚師的飛刀斬擊，一邊衝向三米外的廚師。",
+ "how_to_play": "用手指或滑鼠左右拖動豆腐閃避斬擊；被斬中不會即時完結，只會被切走一部分，到達廚師面前時計算豆腐還剩多少百分比。",
+ "play_time": "每局約 1 分鐘",
+ "languages": "日文",
+ "body": [
+  "《斬擊豆腐》的主角是一磚放在砧板上、準備被切來煮味噌湯的豆腐。玩家要在三米長的砧板上前進，閃避廚師飛出的斬擊，最後用豆腐的角撞向廚師。越接近廚師，攻擊花樣越多，包括雙刀、看不見的斬擊和飛來的切粒刀法。",
+  "被斬中時豆腐只會少一截，但剩餘部分跌到 10% 以下便會變成味噌湯，遊戲結束。到達終點時會顯示豆腐剩下的百分比，可以填名字登上排行榜。",
+  "遊戲由日本個人開發者くまお於 2026 年 12 月 19 日公開，製作者在 X 的宣傳帖瀏覽數超過 2,900 萬。其後推出的《斬擊豆腐 1對1》（zangeki-versus.kumao.app）可以改為扮演廚師，與其他玩家網上對戰。"
+ ],
+ "tags": [
+  "閃避",
+  "豆腐",
+  "排行榜",
+  "日本熱話"
+ ],
+ "genre": "動作"
+}

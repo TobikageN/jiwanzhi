@@ -1,0 +1,29 @@
+{
+ "candidate_id": "52bd678bd9bf",
+ "status": "published",
+ "date": "2026-12-15",
+ "slug": "shita-e-mairimasu",
+ "title_original": "下へまいります",
+ "url": "https://punchama.com/games/shitaemairimasu",
+ "personal": true,
+ "image": "covers/shita-e-mairimasu.jpg",
+ "source": "日本網絡熱話（電ファミニコゲーマー等報道）",
+ "discussion": "https://flamelitt.com/articles/shita-e-mairimasu-elevator-horror-browser-game-all-floors-guide/",
+ "price": "免費",
+ "title_zh": "電梯往下",
+ "one_liner": "由 13 樓開電梯落 1 樓，只讓真正的人類進來，怪異一律關門擋在外面。",
+ "how_to_play": "按住「開」掣扉門才會保持打開，看清走過來的是人還是怪異；是人就等他進來，不是人就放手並按「閉」。電腦版用空白鍵開門、Enter 關門。",
+ "play_time": "每局約 3 至 5 分鐘",
+ "languages": "日文、英文、簡體中文、韓文",
+ "body": [
+  "《電梯往下》（原名《下へまいります》）是一款電梯恐怖遊戲。電梯每到一層便要按住「開」掣維持門口打開，觀察沿走廊走來的是人類還是「不是人的東西」，只要讓一隻怪異進入電梯便會即時失敗。",
+  "由 13 樓到 1 樓最多可接載 10 人，接到 8 人或以上算合格，結果會以「業務日報」或「事故報告書」的文件形式顯示。有些樓層的人排在怪異後面，要取捨是否關門。",
+  "遊戲由日本開發者吉田凱於 2026 年 12 月 14 日公開，與同期爆紅的《最後一部電梯》題材相近，開發者表示兩者是各自構思。手機和電腦瀏覽器都可以玩。"
+ ],
+ "tags": [
+  "電梯",
+  "判斷",
+  "日本熱話"
+ ],
+ "genre": "恐怖"
+}

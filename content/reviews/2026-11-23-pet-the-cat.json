@@ -1,0 +1,28 @@
+{
+ "candidate_id": "456d43abfc66",
+ "status": "published",
+ "date": "2026-11-23",
+ "slug": "pet-the-cat",
+ "title_original": "猫撫でシミュレーター",
+ "url": "https://pet-the-cat.pages.dev",
+ "personal": true,
+ "image": "covers/pet-the-cat.jpg",
+ "source": "日本網絡熱話（電ファミニコゲーマー等報道）",
+ "discussion": "https://news.denfaminicogamer.jp/kikakuthetower/261231x",
+ "price": "免費",
+ "title_zh": "摸貓模擬器",
+ "one_liner": "在畫面上無限撫摸一隻毛髮逼真的貓，除此之外甚麼都不用做。",
+ "how_to_play": "用手指或滑鼠在貓的頭和背上掃過便會撫摸；由尾巴向外掃會把尾巴拉長。電腦版可按空白鍵摸背、按 T 鍵摸尾巴。",
+ "play_time": "不限",
+ "languages": "日文、英文",
+ "body": [
+  "《摸貓模擬器》（原名《猫撫でシミュレーター》）整個遊戲只有一件事：撫摸一隻貓。貓的毛髮和光澤做得細緻，被摸時會有反應，共有 14 種貓可以選擇，還可以調整體型等參數。",
+  "遊戲由日本遊戲創作者 zubu 於 2026 年 11 月 22 日公開，宣傳帖有超過 20 萬個讚好。同一作者其後推出《摸馬模擬器》（pet-the-horse.pages.dev），頁面頂部可以切換。"
+ ],
+ "tags": [
+  "貓",
+  "療癒",
+  "日本熱話"
+ ],
+ "genre": "模擬"
+}
